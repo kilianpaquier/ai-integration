@@ -16,7 +16,7 @@ The repository decides the structure.
 
 For the content you write, these hold.
 
-- The intro says in one to three sentences what the project is and what the reader gets from it, before anything else in the content.
+- The intro says in one to three sentences what the project is and why the reader would use it, before anything else in the content.
 - Getting started ends on something the reader can see working.
 - Getting started uses numbered steps when they must run in order.
 - Name a new section after what the reader wants to do or know, such as "Running behind a reverse proxy" or "Rotating credentials".
@@ -65,4 +65,3 @@ It serves contributors, so it holds what a first change needs and nothing a user
 
 - Follow the frontmatter and the shortcodes of the sibling pages.
 - Translate rather than paraphrase when updating the other languages of a page.
-- Build the site after the change when the repository defines a build command.

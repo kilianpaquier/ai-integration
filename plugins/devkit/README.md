@@ -7,19 +7,38 @@ You get features built from exploration to review, reviews of verified findings 
 
 ## Skills
 
-| Skill         | Invocation                  |
-| ------------- | --------------------------- |
-| `agents-doc`  | `/agents-doc` or automatic  |
-| `code-review` | `/code-review` or automatic |
-| `doc`         | `/doc` or automatic         |
-| `feature`     | `/feature` or automatic     |
-| `retro`       | `/retro` or automatic       |
+| Skill            | Invocation                     |
+| ---------------- | ------------------------------ |
+| `agents-doc`     | `/agents-doc` or automatic     |
+| `change-review`  | `/change-review` or automatic  |
+| `code-review`    | `/code-review` or automatic    |
+| `doc`            | `/doc` or automatic            |
+| `feature`        | `/feature` or automatic        |
+| `merge-train`    | `/merge-train` or automatic    |
+| `remote-cleanup` | `/remote-cleanup` or automatic |
+| `retro`          | `/retro` or automatic          |
 
 ### `feature`
 
 Tell it which feature you want and it investigates the code, then builds the smallest change that meets the standards the code review checks.
 It offers you one review rather than running review loops on its own, and asks for your go before building a large change or when a question needs your answer.
 Ask it to bring an area to the standards instead and it applies the cheap fixes and lists the costly ones.
+
+### `change-review`
+
+Point it at one or several open change requests and it reviews them. It posts each finding as an inline comment on its line, and leaves a verdict comment on the forge.
+It hands you back the change requests grouped as approve, request changes or comment only, each with its checks and whether a comment blocks the merge, and approves only the ones you name.
+
+### `merge-train`
+
+Name the open change requests (merge requests on GitLab, pull requests on GitHub) and it merges them through the forge, in the order you choose, after resolving each branch's conflicts.
+It uses the forge's merge train, merge queue or stack where one is set up, and reports any refusal with the forge's message.
+The GitHub stack path needs the `gh-stack` extension, installed with `gh extension install github/gh-stack`.
+
+### `remote-cleanup`
+
+Point it at the branches and tags to delete and it lists the merged or stale ones with the guards that protect them, such as protected branches, protected tags, push rules and rulesets.
+Each guard is lifted only with your approval, then restored once the deletes are done, and it reads the refs back to confirm they are gone.
 
 ### `code-review`
 
@@ -30,8 +49,7 @@ On any agent runtime, it writes each finding as a [Conventional Comment](https:/
 ### `doc`
 
 Reach for it when you write or edit a README, a CONTRIBUTING file, a docs site page or code doc comments.
-Before placing anything new, it collects the writing rules and reviews the existing text,
-and it rewrites long bullets and runs of short sentences into connected ones.
+It changes only the part you name, in the voice of the page's author, and reviews the existing text before placing new content.
 
 ### `agents-doc`
 

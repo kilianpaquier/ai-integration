@@ -7,6 +7,7 @@ These rules apply to a rule file or a skill shipped outside one repository (user
 ## Generality
 
 - Write what holds in a repository the reader never opened, naming the class of mistake rather than the incident, file or tool that showed it.
+- Name a repository's checks by role (its tests, its doc checks, its hooks), never by a tool some repositories lack, keeping only a tool the skill drives by design.
 - Keep each example neutral of any repository or session, mark it as an example (*e.g.*), and keep it from reading as the full list.
 - Name a runtime-only mechanism (a skill, plan mode) next to a neutral fallback.
 - Refer to another rule file by its role ("the language rule files"), since each runtime installs it under another name.

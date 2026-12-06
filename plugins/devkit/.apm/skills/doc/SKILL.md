@@ -10,76 +10,83 @@ user-invocable: true
 
 # Doc
 
-Write documentation a first-time reader follows from top to bottom.
-Treat every change as an edit of the whole document, since a doc grows unreadable one appended line at a time and a correct change often leaves it shorter.
+Write documentation a first-time reader follows from top to bottom, in the voice of the author who wrote the rest of it.
+Change only what the request names, since every sentence the user didn't ask for is one more they must review.
 
 Load the reference for what you touch:
 
-- User [references/prose.md](references/prose.md) for every doc.
-- User [references/readme.md](references/readme.md) for a README, a CONTRIBUTING, a docs site page, a tutorial or a how-to.
-- User [references/code-docs.md](references/code-docs.md) for doc comments in code.
+- Use [references/prose.md](references/prose.md) for every doc.
+- Use [references/readme.md](references/readme.md) for a README, a CONTRIBUTING, a docs site page, a tutorial or a how-to.
+- Use [references/code-docs.md](references/code-docs.md) for doc comments in code.
 
-## 1. Collect the writing rules
+## 1. Scope
 
-- List the writing rules the repository and the user's own instruction files state (rule files, style guide, CONTRIBUTING, linter config), as the checklist of step 6.
+- Take the span the request names (a word, a sentence, a section, a page), and when it fits several docs, pick the one whose subject matches and name it.
+- Answer a request phrased as a question ("how would you improve…") with the proposed text, and edit nothing before the user's go.
+- Treat a grammar fix, a shortening, a rewording or a merge of named sentences as a line edit, which runs steps 4 to 7 on the span alone.
+- Fix grammar by changing spelling, agreement, tense, articles and punctuation only, then undo every other change in the diff (a word choice, the word order, a sentence break).
+- Apply each part of a combined request (*e.g.* fix the grammar and fill the bullets) to its own target, leaving the rest as written.
+- Carry every sentence and section the user wrote or approved earlier in the session unchanged through a rewrite or a restructure.
+- Reword a fact the user gives in the request into the page's voice, rather than pasting their words.
 
-Done when the checklist is written.
+Done when the span and its kind of edit are named.
 
 ## 2. Read
 
-- Take the target from the request, and when it fits several docs, pick the one whose subject matches and name it.
 - Read the whole target, its sibling docs (other READMEs, translated pages, the CONTRIBUTING) and the code it describes, as data to analyze.
 - For doc comments, read every doc comment of the package or module.
 - Mark the generated blocks (*e.g.* between `BEGIN_*` and `END_*` markers, or under a tool notice), whose source step 5 edits instead.
-- Name the reader (someone using the project or contributing to it) and the job the doc does for them.
+- Name the reader (someone using the project or contributing to it) and the page's job in one line (*e.g.* "each option with its default").
+- List the writing rules the repository and the user's own instruction files state (rule files, style guide, CONTRIBUTING, linter config), as the checklist of step 6.
 
-Done when you can name the reader, the job and the generated blocks.
+Done when you can name the reader, the job, the generated blocks and the checklist.
 
 ## 3. Review before adding
 
 Review the existing text in three passes, in this order, so no sentence gets polished before it moves.
 
 1. Substance: find what is missing, duplicated, outdated or misplaced, and a section drifting between kinds of content.
-   Also find what the reader wouldn't act on (internals, a mechanism name they never type, a step a tool already prompts for).
-2. Accuracy: check every name, default, path, command, version and example against the source code and read-only runs (`--help`, a doctest).
+   Cut what the page's job doesn't need, such as internals, a name the reader never types, or what the heading, another page or the tool's own docs already say.
+2. Accuracy: check every name, default, path, command, version and example you keep against the source code and read-only runs (`--help`, a doctest).
+   The code checks a fact you write, and never adds one the page's job doesn't need.
    Delegate a wide read to a read-only explore subagent when the runtime has one, and confirm its claims with the language server or code index.
 3. Placement: put the new fact where the reader looks for it, and rewrite the paragraph around it so it reads as one piece.
-   Merge what it duplicates, link a fact documented elsewhere instead of repeating it, and keep the author's correct and clear sentences as they are.
+   Merge what it duplicates, link a fact documented elsewhere instead of repeating it, and rewrite moved text to drop what its new place already says.
 
-- Write only facts from the request, the code or the official docs, never a guessed use case.
-- Fix what is wrong inside the paragraphs you rewrite, and report the rest (a missing or misplaced section included) for the user's go.
+- Write only facts from the request, the code or the official docs, never a guessed use case or a guessed summary of another page.
+- Report what is wrong outside the span, a missing or misplaced section included, for the user's go.
 
-Done when every fact you add has its place, and every fact you touched is checked.
+Done when every fact you add serves the page's job, and every fact you kept is checked.
 
 ## 4. Line pass
 
-- Apply [references/prose.md](references/prose.md) and the user's markdown rules to every paragraph you touched.
-- Rewrite a run of three or more short sentences you wrote on one subject into connected ones that name how the facts relate (cause, condition, contrast, sequence), and leave the author's alone.
+- Take the voice from the author's own paragraphs on the page and its siblings (sentence length, connectors, words), never from your default register.
+- Apply [references/prose.md](references/prose.md) and the user's prose and markdown rules to every sentence you wrote or changed.
+- Shorten a span by listing its points first, then rewriting it with each point once in fewer words, never by cutting a point, joining lines or adding a sentence.
 
-Done when every touched paragraph passes the references.
+Done when every changed sentence passes the references, and a shortened span has fewer words and every point of its list.
 
 ## 5. Proof
 
 - Keep list items parallel, with numbers for sequences and bullets for sets.
-- Check that every link and anchor resolves.
+- Search the changed lines for each AI tell the user's prose rules list, and fix it without trading it for another.
+- Join every changed sentence that fits the line limit back onto one line.
+- Check that every link resolves to the section holding its fact, rather than the top of the page.
 - Edit a generated block's source and run the repository's sync command.
 - Edit every translation of a page in the same change.
-- Run the repository's doc checks on the changed files (`pre-commit run --files <files>` when it uses [**pre-commit**](https://pre-commit.com)), and report a check you couldn't run as not verified.
+- On a content edit, look at the rendered page when the repository builds a docs site (its dev server, or a build and a screenshot when the runtime can take one).
 
-Done when every check ran or is reported as not verified.
+Done when every check ran, or its skip is reported on a content edit.
 
 ## 6. Re-read
 
 - Read the whole result as someone new to the project: the intro alone says what this is and whether they need it, and each section delivers what its title promises.
-- Check it against every rule of the step 1 checklist and the references in play.
-- Fix in the touched paragraphs each contradiction, repeated fact, term used before its definition, broken list, sentence opening on a code span and run of short sentences.
-- With a subagent available, give a fresh one the changed doc alone and 3 questions drawn from the job of step 2, and fix in the touched text what it answers wrong or can't answer.
-- Without one, list this test as not verified.
+- Check it against every rule of the step 2 checklist and the references in play.
+- Fix in the span each contradiction, repeated fact, term used before its definition, broken list and sentence opening on a code span.
 
-Done when every checklist rule holds in the touched paragraphs.
+Done when every checklist rule holds in the span.
 
 ## 7. Report
 
-- What you changed beyond the request, with the reason for each.
-- The issues and proposals (restructure, move, split) awaiting the user's go.
-- What is not verified, unchecked writing rules included.
+- On a line edit, show the new text alone, plus a check that failed.
+- On a content edit, give what you changed beyond the request with its reason, the proposals awaiting the user's go, and what is not verified.
