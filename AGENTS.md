@@ -49,5 +49,4 @@ Done when every mirror carries the change and `just docs::sync` has run after a 
 ## Checks
 
 - Run `shellcheck` on each changed script under `scripts/sh/`, since CI skips shell.
-- Run `just docs::build` after changing anything under `docs/`.
 - Test a hook executable in `plugins/<plugin>/tests/*.test.js`, run with `node --test`, and leave plugin config untested (JSON, evals, the **OpenCode** `.mjs` and **Hermes** `.py` adapters).

@@ -104,6 +104,5 @@ npx skills add kilianpaquier/ai-integration/plugins/devkit -g
 The **APM** installs bring the `writing-for-agents` skill along.
 With a native plugin or **Skills CLI** install, add it with `apm install mattpocock/skills/skills/productivity/writing-for-agents -g`,
 or `agents-doc` runs with its own checks only.
-The `doc` skill takes its style rules (phrases, punctuation, layout) from the markdown rule file of [**agent-rules**](https://gitlab.com/kilianpaquier/agent-rules), when installed.
 
 <!-- END_AII_DOCS -->

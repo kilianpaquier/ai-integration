@@ -74,9 +74,8 @@ Done when every changed sentence passes the references, and a shortened span has
 - Check that every link resolves to the section holding its fact, rather than the top of the page.
 - Edit a generated block's source and run the repository's sync command.
 - Edit every translation of a page in the same change.
-- On a content edit, look at the rendered page when the repository builds a docs site (its dev server, or a build and a screenshot when the runtime can take one).
 
-Done when every check ran, or its skip is reported on a content edit.
+Done when every check ran.
 
 ## 6. Re-read
 

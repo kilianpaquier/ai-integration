@@ -70,7 +70,7 @@ Done when the user approved or gave the go, or the change is trivial and raised 
 - After the last piece, start `devkit:verifier` once, on the fastest model, or on the mid tier when a `devkit:implementer` piece ran, given the plan, its pieces and each report.
 - Resume the agent that built a piece once with every finding whose fix restores the approved plan, and take each finding whose fix would change the plan to the user.
 - Read the findings and `git diff --stat` before reporting the build done, and reread a file only for a finding you doubt.
-- Run the checks the project declares (tests, lint, build) once before the first edit, as the baseline.
+- Run the tests and linters the project declares once before the first edit, as the baseline, and no site or app build.
 - Write the test first where the repository tests such code, after its closest sibling test.
 - Build to these rules, each named after the `code-review` criterion that checks it:
   - Correctness: keep every public contract as its callers rely on it, and give a bug fix a test that fails without it.
