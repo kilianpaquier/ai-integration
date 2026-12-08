@@ -40,7 +40,7 @@ Done when you can name the construct to extend, the helper to reuse, the files t
 - When existing behaviour or configuration already meets the request, say so with the evidence and stop.
 - Design the smallest change that extends the precedent from step 2, naming what it reuses, and a one-line design for a trivial change.
 - List its impact: callers, tests, docs, config, generated files, and each new file, move or copy with its reason.
-- Split the build into a few pieces by responsibility, each holding the files that change together and its check with its expected result.
+- Split the build into a few pieces by responsibility, each holding the files that change together and the declared test or linter that covers it, or none.
 - Mark each piece `devkit:executor` when the plan writes out its exact edits, or `devkit:implementer` otherwise.
 - Present one design, with options only for a trade-off the user hasn't decided.
 - Ask every open question in one turn, each with a recommended answer.

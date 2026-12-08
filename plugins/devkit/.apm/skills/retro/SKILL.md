@@ -1,7 +1,8 @@
 ---
 argument-hint: "[date, date range or all]"
 description: |
-  Use when asked for a retro of past sessions, to find the prompts where the user corrected the agent, trace each to its cause and plan a net-zero rework of rules, skills and config.
+  Use when asked for a retro of past sessions, to find the prompts where the user corrected the agent, trace each to its cause
+  and plan a net-zero rework of rules, skills and config.
 license: MIT
 name: retro
 user-invocable: true
@@ -80,7 +81,7 @@ Fix each cause with the first of these that works:
 4. Add a line for a missing cause seen in at least two sessions, written to hold in a repository the user never opened.
 
 - Fix a config cause in that config, and send a domain cause to its repository's AGENTS.md through the `agents-doc` skill, or drop it.
-- Give the real lines to delete, change and add, grouped by repository and file, with each file's net line delta, and justify every file that grows.
+- Give the real lines to delete, change and add, each passed through the `agents-doc` skill's gate, grouped by repository and file, with each file's net line delta, and justify every file that grows.
 - Write it to the plan file in plan mode, or give it in the reply otherwise.
 
 Done when every cause has a fix or the reason it has none.
