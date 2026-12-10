@@ -3,7 +3,7 @@ description: Entraînement sans fin à une certification, avec de vraies questio
 title: Exam Drill
 ---
 
-- **Upstream**:
+- **Plugin**:
   [https://gitlab.com/kilianpaquier/ai-integration](https://gitlab.com/kilianpaquier/ai-integration/-/tree/main/plugins/exam-drill)
 - **Description**:
   Entraînement sans fin à une certification, avec de vraies questions au format examen construites depuis la documentation officielle.

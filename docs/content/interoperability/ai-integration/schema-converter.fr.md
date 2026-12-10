@@ -3,7 +3,7 @@ description: Une suite de *skills* pour transformer les schémas JSON dans un la
 title: Schema Converter
 ---
 
-- **Upstream**:
+- **Plugin**:
   [https://gitlab.com/kilianpaquier/ai-integration](https://gitlab.com/kilianpaquier/ai-integration/-/tree/main/plugins/schema-converter)
 - **Description**: Une suite de *skills* pour transformer les schémas JSON dans un langage.
 

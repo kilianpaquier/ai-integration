@@ -3,7 +3,7 @@ description: A simple plugin to convert JSON schemas into their language equival
 title: Schema Converter
 ---
 
-- **Upstream**:
+- **Plugin**:
   [https://gitlab.com/kilianpaquier/ai-integration](https://gitlab.com/kilianpaquier/ai-integration/-/tree/main/plugins/schema-converter)
 - **Description**: A skill suite to transform JSON schemas into their language equivalents.
 

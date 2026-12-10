@@ -3,7 +3,7 @@ description: Endless certification drilling with real exam-format questions buil
 title: Exam Drill
 ---
 
-- **Upstream**:
+- **Plugin**:
   [https://gitlab.com/kilianpaquier/ai-integration](https://gitlab.com/kilianpaquier/ai-integration/-/tree/main/plugins/exam-drill)
 - **Description**: Endless certification drilling with real exam-format questions built from official documentation.
 
