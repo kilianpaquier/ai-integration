@@ -9,6 +9,10 @@ include:
     inputs:
       pre-commit-file: .pre-commit-config.yaml
 
+pre-commit:
+  variables:
+    GIT_DEPTH: "0"
+
 hugo-build:
   image:
     name: $HUGO_IMAGE
@@ -17,7 +21,7 @@ hugo-build:
   needs:
     - version
   variables:
-    GIT_DEPTH: "0" # fetch all history for .GitInfo and .Lastmod
+    GIT_DEPTH: "0"
     GIT_SUBMODULE_STRATEGY: recursive # fetch Hugo themes
     HUGO_PROJECT_DIR: docs
   rules:
