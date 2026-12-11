@@ -35,7 +35,7 @@ It hands you back the change requests grouped as approve, request changes or com
 
 ### `merge-train`
 
-Name the open change requests (merge requests on GitLab, pull requests on GitHub) and it merges them through the forge, in the order you choose, after resolving each branch's conflicts.
+Name the open change requests (merge requests on GitLab, pull requests on GitHub) and it approves and merges them through the forge, in the order you choose, after resolving each branch's conflicts.
 It uses the forge's merge train, merge queue or stack where one is set up, and reports any refusal with the forge's message.
 The GitHub stack path needs the `gh-stack` extension, installed with `gh extension install github/gh-stack`.
 

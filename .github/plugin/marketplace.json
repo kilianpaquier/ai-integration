@@ -41,7 +41,7 @@
     {
       "name": "devkit",
       "description": "AI-powered skills and agents for software development, code review, and documentation",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source": "./plugins/devkit"
     },
     {

@@ -30,9 +30,10 @@ Done when each open change request is listed as to merge or set aside with its r
 
 - Fetch every branch, over HTTPS when SSH is refused, and simulate the order with `git merge-tree --write-tree`, merging each branch onto the result of the ones before it.
 - Take the user's order, else propose the one with the fewest conflicts, naming each conflict with its file and lines, and wait for the reply.
-- Take the conflict rules (*e.g.* "keep the latest tag and sha") and the go to force-push rebased branches from the user, else resolve nothing and ask at the first conflict.
+- Ask for the conflict rules (*e.g.* "keep the latest tag and sha") with the order, else resolve nothing and ask at the first conflict.
+- State with the order that the run then rebases, force-pushes, approves and merges without stopping, since the user's agreement is the go for all of it.
 
-Done when the order, the conflict rules and the force-push go are the user's, with each conflict in that order named.
+Done when the order and the conflict rules are the user's, with each conflict in that order named.
 
 ## 3. Prepare
 
@@ -41,13 +42,12 @@ Done when the order, the conflict rules and the force-push go are the user's, wi
 - Resolve each conflict by the user's rules, and ask on a conflict no rule covers.
 - Commit each resolved step with `git commit -C REBASE_HEAD`, which keeps its message and author, then run `git rebase --continue` and push the branch with `--force-with-lease`.
 - Arrange the merge path and the source branch removal as its forge section states: [GitLab](#gitlab) or [GitHub](#github).
-- Read each branch's checks after its push.
+- Approve each change request as its forge section states, and wait for each branch's checks to pass after its push.
 
-Done when every change request to merge is free of conflicts or held back, arranged on the merge path, with its checks read.
+Done when every change request to merge is free of conflicts or held back, approved, arranged on the merge path, with its checks passed or its failure reported.
 
 ## 4. Merge
 
-- List the change requests in order with their checks, and wait for the user's go.
 - Merge them in order as the forge section states, with the forge deleting each source branch, then run step 3 for each held-back one.
 
 Done when each change request is merged, or its refusal is reported with the forge's message.
@@ -66,7 +66,8 @@ Done when every listed change request is merged or reported, and the leftover br
 - Inventory: `glab mr view <iid> -F json` gives `labels`, `draft`, `detailed_merge_status` and `pipeline.status`.
 - Merge path: the train when `glab api projects/:id | jq .merge_trains_enabled` prints `true`, else the chain.
 - Branch removal: read `force_remove_source_branch` of each change request to merge, and run `glab mr update <iid> --remove-source-branch` for each one where it is `false`.
-- Train: merge with `glab api -X POST projects/:id/merge_trains/merge_requests/<iid> -F auto_merge=true`, once per change request in order.
+- Approval: `glab mr approve <iid>`.
+- Train: merge with `glab api -X POST projects/:id/merge_trains/merge_requests/<iid> -F auto_merge=true`, once per change request in order, each after its pipeline passed, since one still running joins the train when it passes, out of order.
 - The train needs merged results pipelines, and an enforced train answers a plain merge with `405`.
 - Chain: arrange with `glab mr update <iid> --target-branch <previous source branch>` for each change request after the first.
 - Chain merge: merge the first with `glab mr merge <iid> -d`, wait until the next one targets the default branch, and repeat.
@@ -76,6 +77,7 @@ Done when every listed change request is merged or reported, and the leftover br
 ### GitHub
 
 - Inventory: `gh pr view <n> --json labels,isDraft,statusCheckRollup,mergeStateStatus`.
+- Approval: `gh pr review <n> --approve`.
 - Merge path: the stack when `gh extension list` shows `gh-stack`, else the queue when the default branch has a merge queue rule, else the plain order.
 - A merge queue rule is a rule of type `merge_queue` in `gh api repos/{owner}/{repo}/rules/branches/<default>`.
 - Stack: arrange with `gh stack link <pr> <pr> ...` in the chosen order, bottom to top, then merge with `gh stack merge <last pr>`, which lands all of them or none.
