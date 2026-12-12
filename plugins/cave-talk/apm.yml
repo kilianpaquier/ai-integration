@@ -7,4 +7,4 @@ author: Kilian PAQUIER
 description: Ultra-compressed communication mode. Cuts output tokens while keeping full technical accuracy.
 license: MIT AND Apache-2.0
 
-# targets: [claude, codex, copilot, cursor, gemini, kiro, opencode, windsurf]
+# targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]

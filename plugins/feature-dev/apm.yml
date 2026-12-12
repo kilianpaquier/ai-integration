@@ -7,4 +7,4 @@ author: Kilian PAQUIER
 description: Guided feature development with codebase understanding and architecture focus
 license: Apache-2.0
 
-# targets: [claude, codex, copilot, cursor, gemini, kiro, opencode, windsurf]
+# targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]

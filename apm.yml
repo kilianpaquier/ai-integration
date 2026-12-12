@@ -7,7 +7,7 @@ author: Kilian PAQUIER
 description: An humble marketplace for AI plugins
 license: MIT
 
-# targets: [claude, codex, copilot, cursor, gemini, kiro, opencode, windsurf]
+# targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]
 
 marketplace:
   outputs:

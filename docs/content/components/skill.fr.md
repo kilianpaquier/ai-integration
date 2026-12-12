@@ -21,10 +21,10 @@ tout en gardant la possibilité de restreindre leur usage à l'un ou l'autre.
 
 ```tree
 skill-name/
-├── SKILL.md
-├── scripts/
+├── assets/
 ├── references/
-└── assets/
+├── scripts/
+└── SKILL.md
 ```
 
 ```yaml
@@ -47,9 +47,9 @@ repository/
 └── .claude/
     └── skills/
         └── skill-name/
-            ├── SKILL.md
+            ├── scripts/
             ├── reference.md
-            └── scripts/
+            └── SKILL.md
 ~/.claude/
 └── skills/
     └── skill-name/
@@ -79,9 +79,9 @@ repository/
 └── .agents/
     └── skills/
         └── skill-name/
-            ├── SKILL.md
-            └── agents/
-                └── openai.yaml
+            ├── agents/
+            │   └── openai.yaml
+            └── SKILL.md
 ~/.agents/
 └── skills/
     └── skill-name/
@@ -274,11 +274,11 @@ Skill instructions body (the prompt the agent follows when invoked).
 
 ```tree
 repository/
-├── .hermes/
+├── .agents/
 │   └── skills/
 │       └── skill-name/
 │           └── SKILL.md
-└── .agents/
+└── .hermes/
     └── skills/
         └── skill-name/
             └── SKILL.md

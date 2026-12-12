@@ -34,15 +34,15 @@ repository/
 
 ```tree
 repository/
+├── .claude/
+│   └── rules/
+│       └── code-style.md
 ├── AGENTS.md
-├── CLAUDE.md
-└── .claude/
-    └── rules/
-        └── code-style.md
+└── CLAUDE.md
 ~/.claude/
-├── CLAUDE.md
-└── rules/
-    └── code-style.md
+├── rules/
+│   └── code-style.md
+└── CLAUDE.md
 ```
 
 **Claude Code** reads `AGENTS.md` only when no `CLAUDE.md` exists.
@@ -61,11 +61,11 @@ List of rules to respect for TypeScript API files
 
 ```tree
 repository/
+├── src/
+│   └── api/
+│       └── AGENTS.md
 ├── AGENTS.md
-├── AGENTS.override.md
-└── src/
-    └── api/
-        └── AGENTS.md
+└── AGENTS.override.md
 ~/.codex/
 └── AGENTS.md
 ```
@@ -76,17 +76,17 @@ repository/
 
 ```tree
 repository/
+├── .github/
+│   ├── instructions/
+│   │   └── ruby-models.instructions.md
+│   └── copilot-instructions.md
 ├── AGENTS.md
 ├── CLAUDE.md
-├── GEMINI.md
-└── .github/
-    ├── copilot-instructions.md
-    └── instructions/
-        └── ruby-models.instructions.md
+└── GEMINI.md
 ~/.copilot/
-├── copilot-instructions.md
-└── instructions/
-    └── ruby-models.instructions.md
+├── instructions/
+│   └── ruby-models.instructions.md
+└── copilot-instructions.md
 ```
 
 ```yaml
@@ -104,13 +104,13 @@ Handle Ruby model files matching this pattern with the project's ActiveRecord co
 
 ```tree
 repository/
-├── AGENTS.md
 ├── .cursor/
 │   └── rules/
 │       └── code-style.mdc
-└── src/
-    └── api/
-        └── AGENTS.md
+├── src/
+│   └── api/
+│       └── AGENTS.md
+└── AGENTS.md
 ```
 
 ```yaml
@@ -129,10 +129,10 @@ List of rules to respect for TypeScript API files
 
 ```tree
 repository/
-├── AGENTS.md
-└── src/
-    └── api/
-        └── AGENTS.md
+├── src/
+│   └── api/
+│       └── AGENTS.md
+└── AGENTS.md
 ~/.vibe/
 └── AGENTS.md
 ```
@@ -143,17 +143,17 @@ repository/
 
 ```tree
 repository/
+├── .agents/
+│   └── rules/
+│       └── code-style.md
 ├── AGENTS.md
-├── GEMINI.md
-└── .agents/
-    └── rules/
-        └── code-style.md
+└── GEMINI.md
 ~/.gemini/
+├── config/
+│   ├── AGENTS.md
+│   └── GEMINI.md
 ├── AGENTS.md
-├── GEMINI.md
-└── config/
-    ├── AGENTS.md
-    └── GEMINI.md
+└── GEMINI.md
 ```
 {{< /tab >}}
 
@@ -171,14 +171,14 @@ repository/
 
 ```tree
 repository/
-├── .hermes.md
-├── AGENTS.override.md
-├── AGENTS.md
-├── CLAUDE.md
+├── src/
+│   └── api/
+│       └── AGENTS.md
 ├── .cursorrules
-└── src/
-    └── api/
-        └── AGENTS.md
+├── .hermes.md
+├── AGENTS.md
+├── AGENTS.override.md
+└── CLAUDE.md
 ~/.hermes/
 └── SOUL.md
 ```
@@ -191,10 +191,10 @@ Precedence: `.hermes.md` > `AGENTS.override.md` > `AGENTS.md` > `CLAUDE.md` > `.
 
 ```tree
 repository/
-├── AGENTS.md
-└── src/
-    └── api/
-        └── AGENTS.md
+├── src/
+│   └── api/
+│       └── AGENTS.md
+└── AGENTS.md
 ~/.config/opencode/
 └── AGENTS.md
 ```
@@ -207,15 +207,15 @@ In a directory without `AGENTS.md`, **OpenCode** reads `CLAUDE.md`, and without 
 
 ```tree
 repository/
+├── .pi/
+│   ├── APPEND_SYSTEM.md
+│   └── SYSTEM.md
 ├── AGENTS.md
-├── CLAUDE.md
-└── .pi/
-    ├── SYSTEM.md
-    └── APPEND_SYSTEM.md
+└── CLAUDE.md
 ~/.pi/agent/
 ├── AGENTS.md
-├── SYSTEM.md
-└── APPEND_SYSTEM.md
+├── APPEND_SYSTEM.md
+└── SYSTEM.md
 ```
 
 The `SYSTEM.md` file replaces **Pi**'s default system prompt, while `APPEND_SYSTEM.md` adds to it.

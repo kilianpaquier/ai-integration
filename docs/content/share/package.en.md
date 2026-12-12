@@ -19,19 +19,19 @@ Shipped components are placed under the `.apm` directory.
 
 ```tree
 repository/
-├── apm.yml
-└── .apm/
-    ├── agents/
-    │   └── architect.agent.md
-    ├── hooks/
-    │   └── pre-tool.json
-    ├── instructions/
-    │   └── style.instructions.md
-    ├── prompts/
-    │   └── review.prompt.md
-    └── skills/
-        └── my-skill/
-            └── SKILL.md
+├── .apm/
+│   ├── agents/
+│   │   └── architect.agent.md
+│   ├── hooks/
+│   │   └── pre-tool.json
+│   ├── instructions/
+│   │   └── style.instructions.md
+│   ├── prompts/
+│   │   └── review.prompt.md
+│   └── skills/
+│       └── my-skill/
+│           └── SKILL.md
+└── apm.yml
 ```
 
 > [!warning]

@@ -154,14 +154,14 @@ system_prompt_id = "reviewer" # must point to a valid prompts/<id>.md
 repository/
 └── .agents/
     └── agents/
-        ├── reviewer.md
-        └── developer/
-            └── agent.md
+        ├── developer/
+        │   └── agent.md
+        └── reviewer.md
 ~/.gemini/config/
 └── agents/
-    ├── reviewer.md
-    └── developer/
-        └── agent.md
+    ├── developer/
+    │   └── agent.md
+    └── reviewer.md
 ~/.gemini/config/plugins/<plugin>/
 └── agents/
     └── reviewer.md
@@ -191,14 +191,14 @@ repository/
 │       └── reviewer.md
 └── .devin/
     └── agents/
-        ├── reviewer.md
-        └── developer/
-            └── AGENT.md
+        ├── developer/
+        │   └── AGENT.md
+        └── reviewer.md
 ~/.config/devin/
 └── agents/
-    ├── reviewer.md
-    └── developer/
-        └── AGENT.md
+    ├── developer/
+    │   └── AGENT.md
+    └── reviewer.md
 ~/path/to/locally/installed/plugins/<name>/
 └── agents/
     └── reviewer.md

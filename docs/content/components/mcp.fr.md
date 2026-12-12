@@ -232,9 +232,9 @@ mcp_servers:
 
 ```tree
 repository/
-├── opencode.json
-└── .opencode/
-    └── opencode.json
+├── .opencode/
+│   └── opencode.json
+└── opencode.json
 ~/.config/opencode/
 └── opencode.json
 ```

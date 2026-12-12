@@ -26,16 +26,16 @@ Son emplacement et son contenu (avec de légères variations) dépendent du (ou 
 
 ```tree
 repository/
-├── plugin.json
+├── com.example.client/
+│   ├── agents/
+│   │   └── reviewer.agent.md
+│   └── hooks/
+│       └── hooks.json
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
 ├── mcp.json
-└── com.example.client/
-    ├── agents/
-    │   └── reviewer.agent.md
-    └── hooks/
-        └── hooks.json
+└── plugin.json
 ```
 
 Le répertoire `com.example.client` est une extension client.
@@ -69,8 +69,8 @@ repository/
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── .mcp.json
-└── .lsp.json
+├── .lsp.json
+└── .mcp.json
 ```
 {{< /tab >}}
 
@@ -85,13 +85,13 @@ repository/
 repository/
 ├── .codex-plugin/
 │   └── plugin.json
+├── hooks/
+│   └── hooks.json
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── hooks/
-│   └── hooks.json
-├── .mcp.json
-└── .app.json
+├── .app.json
+└── .mcp.json
 ```
 {{< /tab >}}
 
@@ -103,19 +103,17 @@ repository/
 
 ```tree
 repository/
-├── plugin.json
+├── com.github.copilot/
+│   ├── agents/
+│   │   └── reviewer.agent.md
+│   ├── hooks/
+│   │   └── hooks.json
+│   └── lsp.json
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
 ├── mcp.json
-└── com.github.copilot/
-    ├── agents/
-    │   └── reviewer.agent.md
-    ├── commands/
-    │   └── special.md
-    ├── hooks/
-    │   └── hooks.json
-    └── lsp.json
+└── plugin.json
 ```
 {{< /tab >}}
 
@@ -129,13 +127,13 @@ repository/
 repository/
 ├── .cursor-plugin/
 │   └── plugin.json
+├── hooks/
+│   └── hooks.json
 ├── rules/
 │   └── rule-name.mdc
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── hooks/
-│   └── hooks.json
 └── mcp.json
 ```
 {{< /tab >}}
@@ -145,20 +143,20 @@ repository/
 
 ```tree
 repository/
-├── plugin.json
-├── mcp.json
-├── libraries.json
-├── connectors.json
+├── ai.mistral.vibe/
+│   ├── agents/
+│   │   └── reviewer.toml
+│   ├── knowledge/
+│   │   └── knowledge-name/
+│   │       └── KNOWLEDGE.md
+│   └── hooks.toml
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-└── ai.mistral.vibe/
-    ├── agents/
-    │   └── reviewer.toml
-    ├── hooks.toml
-    └── knowledge/
-        └── knowledge-name/
-            └── KNOWLEDGE.md
+├── connectors.json
+├── libraries.json
+├── mcp.json
+└── plugin.json
 ```
 
 Seul `plugin.json` est requis.
@@ -170,16 +168,16 @@ Sans l'extension `ai.mistral.vibe` dans le manifeste, **Mistral Vibe** ne charge
 
 ```tree
 repository/
-├── plugin.json
-├── mcp_config.json
-├── hooks.json
+├── agents/
+│   └── reviewer.md
+├── rules/
+│   └── rule-name.md
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── agents/
-│   └── reviewer.md
-└── rules/
-    └── rule-name.md
+├── hooks.json
+├── mcp_config.json
+└── plugin.json
 ```
 
 Le manifeste est soit `plugin.json`, soit `.antigravity-plugin/plugin.json`.
@@ -196,16 +194,16 @@ Le manifeste est soit `plugin.json`, soit `.antigravity-plugin/plugin.json`.
 repository/
 ├── .devin-plugin/
 │   └── plugin.json
-├── AGENTS.md
-├── rules/
-│   └── rule-name.md
 ├── agents/
 │   └── reviewer.md
-├── hooks.json
+├── rules/
+│   └── rule-name.md
+├── skills/
+│   └── skill-name/
+│       └── SKILL.md
 ├── .mcp.json
-└── skills/
-    └── skill-name/
-        └── SKILL.md
+├── AGENTS.md
+└── hooks.json
 ```
 {{< /tab >}}
 
@@ -214,11 +212,11 @@ repository/
 
 ```tree
 repository/
-├── plugin.yaml
+├── skills/
+│   └── skill-name/
+│       └── SKILL.md
 ├── __init__.py
-└── skills/
-    └── skill-name/
-        └── SKILL.md
+└── plugin.yaml
 ```
 
 ```python
@@ -239,10 +237,10 @@ def register(ctx):
 
 ```tree
 repository/
-├── package.json
-└── src/
-    ├── index.ts # partie serveur (outils, hooks, commandes, agents)
-    └── tui.tsx # partie interface terminal
+├── src/
+│   ├── index.ts # partie serveur (outils, hooks, commandes, agents)
+│   └── tui.tsx # partie interface terminal
+└── package.json
 ```
 
 Les plugins locaux sous `.opencode/plugins/` sont chargés automatiquement, les autres sont listés dans le tableau `plugins` de `opencode.json`.
@@ -253,13 +251,13 @@ Les plugins locaux sous `.opencode/plugins/` sont chargés automatiquement, les 
 
 ```tree
 repository/
-├── package.json
 ├── extensions/
+├── prompts/
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── prompts/
-└── themes/
+├── themes/
+└── package.json
 ```
 
 ```json

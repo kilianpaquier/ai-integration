@@ -41,7 +41,7 @@ dependencies:
   mcp: []
   lsp: []
 
-targets: [claude, codex, copilot, gemini, kiro, opencode, windsurf]
+targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]
 ```
 
 {{< /tab >}}

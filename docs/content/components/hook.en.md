@@ -268,8 +268,8 @@ repository/
 
 ```tree
 <plugin>/
-├── plugin.yaml
-└── __init__.py
+├── __init__.py
+└── plugin.yaml
 ```
 
 ```python

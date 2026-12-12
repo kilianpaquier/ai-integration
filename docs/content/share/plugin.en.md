@@ -26,16 +26,16 @@ Its place and content (with small variations) depend on the target agent runtime
 
 ```tree
 repository/
-├── plugin.json
+├── com.example.client/
+│   ├── agents/
+│   │   └── reviewer.agent.md
+│   └── hooks/
+│       └── hooks.json
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
 ├── mcp.json
-└── com.example.client/
-    ├── agents/
-    │   └── reviewer.agent.md
-    └── hooks/
-        └── hooks.json
+└── plugin.json
 ```
 
 The `com.example.client` directory is a client extension.
@@ -69,8 +69,8 @@ repository/
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── .mcp.json
-└── .lsp.json
+├── .lsp.json
+└── .mcp.json
 ```
 {{< /tab >}}
 
@@ -85,13 +85,13 @@ repository/
 repository/
 ├── .codex-plugin/
 │   └── plugin.json
+├── hooks/
+│   └── hooks.json
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── hooks/
-│   └── hooks.json
-├── .mcp.json
-└── .app.json
+├── .app.json
+└── .mcp.json
 ```
 {{< /tab >}}
 
@@ -103,19 +103,17 @@ repository/
 
 ```tree
 repository/
-├── plugin.json
+├── com.github.copilot/
+│   ├── agents/
+│   │   └── reviewer.agent.md
+│   ├── hooks/
+│   │   └── hooks.json
+│   └── lsp.json
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
 ├── mcp.json
-└── com.github.copilot/
-    ├── agents/
-    │   └── reviewer.agent.md
-    ├── commands/
-    │   └── special.md
-    ├── hooks/
-    │   └── hooks.json
-    └── lsp.json
+└── plugin.json
 ```
 {{< /tab >}}
 
@@ -129,13 +127,13 @@ repository/
 repository/
 ├── .cursor-plugin/
 │   └── plugin.json
+├── hooks/
+│   └── hooks.json
 ├── rules/
 │   └── rule-name.mdc
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── hooks/
-│   └── hooks.json
 └── mcp.json
 ```
 {{< /tab >}}
@@ -145,20 +143,20 @@ repository/
 
 ```tree
 repository/
-├── plugin.json
-├── mcp.json
-├── libraries.json
-├── connectors.json
+├── ai.mistral.vibe/
+│   ├── agents/
+│   │   └── reviewer.toml
+│   ├── knowledge/
+│   │   └── knowledge-name/
+│   │       └── KNOWLEDGE.md
+│   └── hooks.toml
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-└── ai.mistral.vibe/
-    ├── agents/
-    │   └── reviewer.toml
-    ├── hooks.toml
-    └── knowledge/
-        └── knowledge-name/
-            └── KNOWLEDGE.md
+├── connectors.json
+├── libraries.json
+├── mcp.json
+└── plugin.json
 ```
 
 Only `plugin.json` is required.
@@ -170,16 +168,16 @@ Without the `ai.mistral.vibe` extension in the manifest, **Mistral Vibe** loads 
 
 ```tree
 repository/
-├── plugin.json
-├── mcp_config.json
-├── hooks.json
+├── agents/
+│   └── reviewer.md
+├── rules/
+│   └── rule-name.md
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── agents/
-│   └── reviewer.md
-└── rules/
-    └── rule-name.md
+├── hooks.json
+├── mcp_config.json
+└── plugin.json
 ```
 
 The manifest is either `plugin.json` or `.antigravity-plugin/plugin.json`.
@@ -196,16 +194,16 @@ The manifest is either `plugin.json` or `.antigravity-plugin/plugin.json`.
 repository/
 ├── .devin-plugin/
 │   └── plugin.json
-├── AGENTS.md
-├── rules/
-│   └── rule-name.md
 ├── agents/
 │   └── reviewer.md
-├── hooks.json
+├── rules/
+│   └── rule-name.md
+├── skills/
+│   └── skill-name/
+│       └── SKILL.md
 ├── .mcp.json
-└── skills/
-    └── skill-name/
-        └── SKILL.md
+├── AGENTS.md
+└── hooks.json
 ```
 {{< /tab >}}
 
@@ -214,11 +212,11 @@ repository/
 
 ```tree
 repository/
-├── plugin.yaml
+├── skills/
+│   └── skill-name/
+│       └── SKILL.md
 ├── __init__.py
-└── skills/
-    └── skill-name/
-        └── SKILL.md
+└── plugin.yaml
 ```
 
 ```python
@@ -239,10 +237,10 @@ def register(ctx):
 
 ```tree
 repository/
-├── package.json
-└── src/
-    ├── index.ts # server part (tools, hooks, commands, agents)
-    └── tui.tsx # terminal UI part
+├── src/
+│   ├── index.ts # server part (tools, hooks, commands, agents)
+│   └── tui.tsx # terminal UI part
+└── package.json
 ```
 
 Local plugins under `.opencode/plugins/` load automatically, others are listed in the `plugins` array of `opencode.json`.
@@ -253,13 +251,13 @@ Local plugins under `.opencode/plugins/` load automatically, others are listed i
 
 ```tree
 repository/
-├── package.json
 ├── extensions/
+├── prompts/
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
-├── prompts/
-└── themes/
+├── themes/
+└── package.json
 ```
 
 ```json

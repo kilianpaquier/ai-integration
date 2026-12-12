@@ -15,4 +15,4 @@ dependencies:
       command: codegraph
       args: [serve, --mcp]
 
-# targets: [claude, codex, copilot, cursor, gemini, kiro, opencode, windsurf]
+# targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]
