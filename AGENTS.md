@@ -28,6 +28,7 @@ A plugin keeps one source under `plugins/<plugin>/.apm/`, and a **mirror** per r
 - Running `scripts/sh/docs.sh` copies their block between `BEGIN_AII_DOCS` and `END_AII_DOCS` from the plugin README.
 - Bump each plugin whose files the branch changes by running `scripts/sh/renovate.sh` once per branch, after the plugin edits and before any commit.
 - A new plugin starts at `0.1.0` and keeps it on the branch that creates it, as does a plugin the branch already bumped, and plan-only work keeps its version.
+- Since `scripts/sh/renovate.sh` bumps every plugin with uncommitted changes, set a new or already bumped plugin back to its version after it runs, then run `apm pack` again.
 - The `version` of `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json` is the hook schema version, `1`.
 
 Done when every mirror carries the change and `scripts/sh/docs.sh` has run after a README change.

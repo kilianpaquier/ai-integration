@@ -39,28 +39,10 @@
       "source": "./plugins/dcg"
     },
     {
-      "name": "devkit",
-      "description": "AI-powered skills and agents for software development, code review, and documentation",
-      "version": "0.6.0",
-      "source": "./plugins/devkit"
-    },
-    {
-      "name": "exam-drill",
-      "description": "Endless certification drilling with real exam-format questions built from official documentation",
-      "version": "0.1.0",
-      "source": "./plugins/exam-drill"
-    },
-    {
       "name": "feature-dev",
       "description": "Guided feature development with codebase understanding and architecture focus",
       "version": "0.2.0",
       "source": "./plugins/feature-dev"
-    },
-    {
-      "name": "schema-converter",
-      "description": "A skill suite to transform JSON schemas into their language equivalents",
-      "version": "0.2.0",
-      "source": "./plugins/schema-converter"
     }
   ]
 }
