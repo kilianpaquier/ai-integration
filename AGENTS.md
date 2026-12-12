@@ -25,18 +25,18 @@ A plugin keeps one source under `plugins/<plugin>/.apm/`, and a **mirror** per r
 - A hook executable is a `.js` file in `plugins/<plugin>/scripts/`.
 - An MCP server has two mirrors, `mcp.json` and `mcp_config.json`.
 - Its docs pages `docs/content/interoperability/ai-integration/<plugin>.en.md` and `<plugin>.fr.md` change together.
-- Running `just docs::sync` copies their block between `BEGIN_AII_DOCS` and `END_AII_DOCS` from the plugin README.
-- Bump a plugin whose files the branch changes by one minor version over its version on `main`, in its `apm.yml` and every `plugin.json` at once.
+- Running `scripts/sh/docs.sh` copies their block between `BEGIN_AII_DOCS` and `END_AII_DOCS` from the plugin README.
+- Bump each plugin whose files the branch changes by running `scripts/sh/renovate.sh` once per branch, after the plugin edits and before any commit.
 - A new plugin starts at `0.1.0` and keeps it on the branch that creates it, as does a plugin the branch already bumped, and plan-only work keeps its version.
 - The `version` of `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json` is the hook schema version, `1`.
 
-Done when every mirror carries the change and `just docs::sync` has run after a README change.
+Done when every mirror carries the change and `scripts/sh/docs.sh` has run after a README change.
 
 ## Vendored plugins
 
 - The `scripts/sh/updater.sh` script declares each upstream (a `# renovate:` ref) and the files it syncs.
-- A new vendored file goes in as a line there and a `just update` run, instead of a hand copy.
-- Run `just update` or `scripts/sh/renovate.sh` for anything else only when asked, since both clone upstreams and rewrite vendored files.
+- A new vendored file goes in as a line there and a run of the script, instead of a hand copy.
+- Run `scripts/sh/updater.sh` for anything else only when asked, since it clones upstreams and rewrites vendored files, as `scripts/sh/renovate.sh` does on a bump.
 - The sync rewrites a vendored file's body and keeps its frontmatter, so a change to a vendored file is a frontmatter change.
 - A vendored file declares `metadata.upstream`, plus `metadata.modified` stating what changed for a modified Apache-2.0 one.
 - [**Renovate**](https://docs.renovatebot.com) bumps vendored plugins through `scripts/sh/renovate.sh`.
@@ -44,7 +44,7 @@ Done when every mirror carries the change and `just docs::sync` has run after a 
 ## Generated files
 
 - Running `apm pack` writes the `marketplace.json` of `.claude-plugin/`, `.agents/plugins/` and `.github/plugin/` from the root `apm.yml`, which is the file to edit.
-- The [**kickr**](https://gitlab.com/kickr-dev/kickr) generator owns `Justfile`, `docs/Justfile`, `CODE_OF_CONDUCT.md`, `SECURITY.md` and the `BEGIN_KICKR_*` blocks of the README and CONTRIBUTING.
+- The [**kickr**](https://gitlab.com/kickr-dev/kickr) generator owns `CODE_OF_CONDUCT.md`, `SECURITY.md` and the `BEGIN_KICKR_*` blocks of the README and CONTRIBUTING.
 
 ## Checks
 

@@ -21,7 +21,8 @@ You get features built from exploration to review, reviews of verified findings 
 ### `feature`
 
 Tell it which feature you want and it investigates the code, then builds the smallest change that meets the standards the code review checks.
-It offers you one review rather than running review loops on its own, and asks for your go before building a large change or when a question needs your answer.
+It offers you one review rather than running review loops on its own,
+and builds once you answer its open questions, or plans in plan mode or when you ask for no edits.
 Ask it to bring an area to the standards instead and it applies the cheap fixes and lists the costly ones.
 
 ### `change-review`

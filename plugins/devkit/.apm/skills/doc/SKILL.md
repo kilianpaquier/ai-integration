@@ -50,7 +50,7 @@ Review the existing text in three passes, in this order, so no sentence gets pol
 2. Accuracy: check every name, default, path, command, version and example you keep against the source code and read-only runs (`--help`, a doctest).
    The code checks a fact you write, and never adds one the page's job doesn't need.
    Delegate a wide read to a read-only explore subagent when the runtime has one, and confirm its claims with the language server or code index.
-3. Placement: put the new fact where the reader looks for it, and rewrite the paragraph around it so it reads as one piece.
+3. Placement: put the new fact where the reader looks for it, inside the note, list or table already holding its kind, and rewrite the paragraph around it so it reads as one piece.
    Merge what it duplicates, link a fact documented elsewhere instead of repeating it, and rewrite moved text to drop what its new place already says.
 
 - Write only facts from the request, the code or the official docs, never a guessed use case or a guessed summary of another page.

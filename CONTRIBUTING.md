@@ -60,7 +60,7 @@ The sync fails and names the file when a page or one of its markers is missing.
 After any change to a plugin `README.md`, resynchronize the pages by running:
 
 ```sh
-just docs::sync
+scripts/sh/docs.sh
 ```
 
 ### Marketplace
