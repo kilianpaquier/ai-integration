@@ -115,8 +115,7 @@ repository/
     │   └── special.md
     ├── hooks/
     │   └── hooks.json
-    ├── lsp.json
-    └── rules/
+    └── lsp.json
 ```
 {{< /tab >}}
 
