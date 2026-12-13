@@ -36,6 +36,13 @@ apm marketplace add kilianpaquier/ai-integration
 apm install code-simplifier@one-for-all -g
 ```
 
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/ai-integration
+my-agent --plugin-dir ai-integration/plugins/code-simplifier # load the plugin for a given session
+apm install "$(pwd)/ai-integration/plugins/code-simplifier" -g # install the plugin on a machine based on local changes
+```
+
 **Skills CLI**:
 ```sh
 npx skills add kilianpaquier/ai-integration/plugins/code-simplifier -g

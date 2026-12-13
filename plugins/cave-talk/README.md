@@ -56,6 +56,13 @@ apm marketplace add kilianpaquier/ai-integration
 apm install cave-talk@one-for-all -g
 ```
 
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/ai-integration
+my-agent --plugin-dir ai-integration/plugins/cave-talk # load the plugin for a given session
+apm install "$(pwd)/ai-integration/plugins/cave-talk" -g # install the plugin on a machine based on local changes
+```
+
 <!-- END_AII_DOCS -->
 
 ## Compatibility table

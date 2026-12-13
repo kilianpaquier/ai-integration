@@ -7,7 +7,6 @@ Each plugin targets as many agent runtimes as it can, at least [**Claude Code**]
 [**Cursor**](https://cursor.com),
 [**Antigravity**](https://antigravity.google)
 and [**Devin**](https://devin.ai).
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before adding a plugin or moving a file inside one, since it holds the plugin layout, the per-runtime compatibility table and the "New plugin" steps.
 
 Read the matching page before writing a component or changing how plugins get shared, since each one covers the format per runtime.
 
@@ -16,22 +15,23 @@ Read the matching page before writing a component or changing how plugins get sh
 
 ## Changing a plugin
 
-A plugin keeps one source under `plugins/<plugin>/.apm/`, and a **mirror** per runtime format that changes with it.
-
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before adding a plugin or moving a file inside one, since it holds the plugin layout and the per-runtime compatibility table.
+- Read the plugin's README compatibility table before changing a manifest or a frontmatter key, since it says which manifest and format each runtime reads.
+- A plugin keeps one source under `plugins/<plugin>/.apm/`, and a **mirror** per runtime format that changes with it.
 - The root `skills` and `agents` entries and `com.github.copilot/agents/` are symlinks to `.apm/`.
 - An agent with its own frontmatter (*e.g.* `model`) gets a copy in `com.github.copilot/agents/` for **Copilot** and `.cursor-plugin/agents/` for **Cursor**.
 - A hook has four mirrors: `.apm/hooks/hooks.json`, `hooks/claude.json`, `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json`.
 - **Copilot**'s `hooks.json` keeps its own event format with Claude-style matchers, and **VS Code**'s **Copilot** agent host fires hooks only through `.plugin/plugin.json`.
-- A hook executable is a `.js` file in `plugins/<plugin>/scripts/`.
+- The `version` of `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json` is the hook schema version, `1`.
+- A hook executable is a `.js` file in `plugins/<plugin>/scripts/`, tested in `plugins/<plugin>/tests/*.test.js` with `node --test`.
 - An MCP server has two mirrors, `mcp.json` and `mcp_config.json`.
 - Its docs pages `docs/content/interoperability/ai-integration/<plugin>.en.md` and `<plugin>.fr.md` change together.
 - Running `scripts/sh/docs.sh` copies their block between `BEGIN_AII_DOCS` and `END_AII_DOCS` from the plugin README.
-- Bump each plugin whose files the branch changes by running `scripts/sh/renovate.sh` once per branch, after the plugin edits and before any commit.
+- Bump each plugin whose behaviour the branch changes, docs and formatting aside, by running `scripts/sh/renovate.sh` once per branch, after the plugin edits and before any commit.
 - A new plugin starts at `0.1.0` and keeps it on the branch that creates it, as does a plugin the branch already bumped, and plan-only work keeps its version.
 - Since `scripts/sh/renovate.sh` bumps every plugin with uncommitted changes, set a new or already bumped plugin back to its version after it runs, then run `apm pack` again.
-- The `version` of `hooks/cursor.json` and `com.github.copilot/hooks/hooks.json` is the hook schema version, `1`.
 
-Done when every mirror carries the change and `scripts/sh/docs.sh` has run after a README change.
+Done when every mirror carries the change, every manifest of a bumped plugin carries the bumped version, and `scripts/sh/docs.sh` has run after a README change.
 
 ## Vendored plugins
 
@@ -50,4 +50,4 @@ Done when every mirror carries the change and `scripts/sh/docs.sh` has run after
 ## Checks
 
 - Run `shellcheck` on each changed script under `scripts/sh/`, since CI skips shell.
-- Test a hook executable in `plugins/<plugin>/tests/*.test.js`, run with `node --test`, and leave plugin config untested (JSON, evals, the **OpenCode** `.mjs` and **Hermes** `.py` adapters).
+- Leave plugin config untested (JSON, evals, the **OpenCode** `.mjs` and **Hermes** `.py` adapters).

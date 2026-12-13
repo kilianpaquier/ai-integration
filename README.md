@@ -33,20 +33,31 @@ and some optimization recommendation.
 
 ### Installation
 
+**Native plugin**:
 ```sh
 my-agent plugin marketplace add kilianpaquier/ai-integration
 my-agent plugin install <plugin_name>@one-for-all
 ```
 
+**APM plugin**:
 ```sh
 apm marketplace add kilianpaquier/ai-integration
 apm install <plugin_name>@one-for-all -g
 ```
 
+**APM package**:
 ```sh
 apm install kilianpaquier/ai-integration/plugins/<plugin_path> -g
 ```
 
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/ai-integration
+my-agent --plugin-dir ai-integration/plugins/<plugin_path> # load a plugin for a given session
+apm install "$(pwd)/ai-integration/plugins/<plugin_path>" -g # install a plugin on a machine based on local changes
+```
+
+**Skills CLI**:
 ```sh
 npx skills add kilianpaquier/ai-integration -g
 ```

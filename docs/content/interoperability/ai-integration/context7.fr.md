@@ -54,4 +54,11 @@ apm marketplace add kilianpaquier/ai-integration
 apm install context7@one-for-all -g
 ```
 
+**Local clone**:
+```sh
+git clone https://gitlab.com/kilianpaquier/ai-integration
+my-agent --plugin-dir ai-integration/plugins/context7 # load the plugin for a given session
+apm install "$(pwd)/ai-integration/plugins/context7" -g # install the plugin on a machine based on local changes
+```
+
 <!-- END_AII_DOCS -->
