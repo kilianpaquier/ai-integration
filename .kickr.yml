@@ -12,7 +12,8 @@ maintainers:
 modules:
   - path: docs
     deployment:
-      target: netlify
+      auto: true
+      target: pages
 options:
   - renovate:overrides
 platform: gitlab
