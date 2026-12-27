@@ -104,10 +104,6 @@ Only the following files and directories are required (everything else depends o
 │           └── SKILL.md
 ├── .claude-plugin/
 │   └── plugin.json
-├── .cursor-plugin/
-│   ├── agents/                   # only when an agent needs its own frontmatter (e.g. model), else Cursor reads the root agents
-│   │   └── agent-name.agent.md   # copy of .apm/agents/*.agent.md with custom frontmatter
-│   └── plugin.json               # only with hooks or agents (Cursor)
 ├── .plugin/
 │   └── plugin.json               # only with hooks (VS Code Copilot agent host)
 ├── agents -> .apm/agents         # symlink
@@ -118,14 +114,12 @@ Only the following files and directories are required (everything else depends o
 │   │   └── hooks.json
 │   └── lsp.json
 ├── hooks/
-│   ├── claude.json
-│   └── cursor.json
+│   └── claude.json
 ├── monitors/                     # Claude Code only
 │   └── monitors.json
 ├── rules/                        # relative symlinks to ../.apm/instructions/*.instructions.md
-│   ├── rule-name.md              # Antigravity and Devin
-│   └── rule-name.mdc             # Cursor
-├── scripts/                      # hook executables, resolved as ${PLUGIN_ROOT}/scripts/<name>, ${CLAUDE_PLUGIN_ROOT}/scripts/<name> or ${CURSOR_PLUGIN_ROOT}/scripts/<name>
+│   └── rule-name.md              # Antigravity and Devin
+├── scripts/                      # hook executables, resolved as ${PLUGIN_ROOT}/scripts/<name> or ${CLAUDE_PLUGIN_ROOT}/scripts/<name>
 │   └── vendor/                   # only when vendored, keeps the LICENSE scoped to upstream files
 │       ├── LICENSE
 │       └── module.js
@@ -140,7 +134,7 @@ Only the following files and directories are required (everything else depends o
 ```
 
 Each manifest points to its runtime's mirrors, such as `hooks` and `mcpServers` in `.claude-plugin/plugin.json`,
-or `hooks` in `.cursor-plugin/plugin.json` and `.plugin/plugin.json`.
+or `hooks` in `.plugin/plugin.json`.
 
 ### Compatibility table
 
@@ -151,7 +145,6 @@ or `hooks` in `.cursor-plugin/plugin.json` and `.plugin/plugin.json`.
 | **Claude Code** | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    | `hooks/claude.json`                                         | -                                     |
 | **Codex**       | `.claude-plugin/plugin.json` | (no plugin mode)                       | `hooks/claude.json`                                         | -                                     |
 | **Copilot**     | `plugin.json`                | `com.github.copilot/agents/*.agent.md` | `com.github.copilot/hooks/hooks.json`                       | -                                     |
-| **Cursor**      | `.cursor-plugin/plugin.json` | `agents/*.agent.md`                    | `hooks/cursor.json`                                         | `rules/*.mdc`                         |
 | **Devin**       | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    | (same `hooks.json` path as **Antigravity**, so not shipped) | `rules/*.md`                          |
 | **VS Code**     | `.plugin/plugin.json`        | (hooks only)                           | `com.github.copilot/hooks/hooks.json`                       | -                                     |
 

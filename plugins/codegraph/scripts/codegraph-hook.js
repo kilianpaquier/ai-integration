@@ -51,7 +51,6 @@ const main = (payload) => {
         // Runtime formats:
         //  - Claude Code, Codex, Devin: hookSpecificOutput wrapper
         //  - Copilot: flat top-level additionalContext
-        //  - Cursor: flat snake_case additional_context (SessionStart only, SubagentStart has no context field on Cursor)
         case 'SessionStart':
         case 'SubagentStart':
             context = statusContext(cwd, event)
@@ -60,7 +59,6 @@ const main = (payload) => {
             }
             process.stdout.write(JSON.stringify({
                 additionalContext: context,
-                additional_context: context,
                 context,
                 hookSpecificOutput: {
                     hookEventName: event,
@@ -73,16 +71,13 @@ const main = (payload) => {
         // Runtime formats:
         //  - Claude Code, Codex: hookSpecificOutput wrapper (additionalContext honored)
         //  - Copilot: flat permissionDecision (no context field)
-        //  - Cursor: flat permission (no context field)
         //  - Gemini: flat decision
         case 'PreToolUse':
             process.stdout.write(JSON.stringify({
                 additionalContext: message,
-                agent_message: message,
                 context: message,
                 decision: 'allow',
                 message: message,
-                permission: 'allow',
                 permissionDecision: 'allow',
                 hookSpecificOutput: {
                     hookEventName: event,
@@ -91,11 +86,10 @@ const main = (payload) => {
                 },
             }))
             break
-        // PostToolUse covers runtimes whose PreToolUse carries no context back to the agent (Copilot, Cursor).
+        // PostToolUse covers runtimes whose PreToolUse carries no context back to the agent (Copilot).
         case 'PostToolUse':
             process.stdout.write(JSON.stringify({
                 additionalContext: message,
-                additional_context: message,
                 context: message,
                 hookSpecificOutput: {
                     hookEventName: event,

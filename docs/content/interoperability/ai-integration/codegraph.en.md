@@ -19,12 +19,12 @@ read one symbol with its callers and callees, and measure the impact of a change
 
 ## Hooks
 
-| Event                             | Output                                                           | Agent Runtimes                      |
-| --------------------------------- | ---------------------------------------------------------------- | ----------------------------------- |
-| `PreToolUse`, before grep or glob | a reminder to use the `codegraph-mcp` skill                      | Claude Code, Codex                  |
-| `PostToolUse`, after grep or glob | the same, where `PreToolUse` carries no context back             | Copilot, Cursor                     |
-| `SessionStart`                    | whether the repo is indexed, and to search the graph before grep | Claude Code, Codex, Copilot, Cursor |
-| `SubagentStart`                   | the same, for every subagent spawned                             | Claude Code, Codex, Copilot         |
+| Event                             | Output                                                           | Agent Runtimes              |
+| --------------------------------- | ---------------------------------------------------------------- | --------------------------- |
+| `PreToolUse`, before grep or glob | a reminder to use the `codegraph-mcp` skill                      | Claude Code, Codex          |
+| `PostToolUse`, after grep or glob | the same, where `PreToolUse` carries no context back             | Copilot                     |
+| `SessionStart`                    | whether the repo is indexed, and to search the graph before grep | Claude Code, Codex, Copilot |
+| `SubagentStart`                   | the same, for every subagent spawned                             | Claude Code, Codex, Copilot |
 
 ## Skills
 

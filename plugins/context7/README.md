@@ -13,12 +13,12 @@ for libraries, frameworks, SDKs and APIs.
 
 ## Hooks
 
-| Event                                      | Output                                                 | Agent Runtimes                      |
-| ------------------------------------------ | ------------------------------------------------------ | ----------------------------------- |
-| `PreToolUse`, before a web search or fetch | a reminder to try Context7 before the raw web tool     | Claude Code, Codex                  |
-| `PostToolUse`, after a web search or fetch | the same reminder, for the next lookup in the session  | Copilot, Cursor                     |
-| `SessionStart`                             | a reminder that Context7 is available for library docs | Claude Code, Codex, Copilot, Cursor |
-| `SubagentStart`                            | the same, for every subagent spawned                   | Claude Code, Codex, Copilot         |
+| Event                                      | Output                                                 | Agent Runtimes              |
+| ------------------------------------------ | ------------------------------------------------------ | --------------------------- |
+| `PreToolUse`, before a web search or fetch | a reminder to try Context7 before the raw web tool     | Claude Code, Codex          |
+| `PostToolUse`, after a web search or fetch | the same reminder, for the next lookup in the session  | Copilot                     |
+| `SessionStart`                             | a reminder that Context7 is available for library docs | Claude Code, Codex, Copilot |
+| `SubagentStart`                            | the same, for every subagent spawned                   | Claude Code, Codex, Copilot |
 
 ## Skills
 
@@ -66,5 +66,4 @@ apm install "$(pwd)/ai-integration/plugins/context7" -g # install the plugin on 
 | **Claude Code** | `.claude-plugin/plugin.json` | `mcp.json`        | `hooks/claude.json`                   |
 | **Codex**       | `.claude-plugin/plugin.json` | `mcp.json`        | `hooks/claude.json`                   |
 | **Copilot**     | `plugin.json`                | `mcp.json`        | `com.github.copilot/hooks/hooks.json` |
-| **Cursor**      | `.cursor-plugin/plugin.json` | `mcp.json`        | `hooks/cursor.json`                   |
 | **Devin**       | `.claude-plugin/plugin.json` | `mcp.json`        | -                                     |

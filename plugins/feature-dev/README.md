@@ -61,11 +61,10 @@ npx skills add kilianpaquier/ai-integration/plugins/feature-dev -g
 | **Claude Code** | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    |
 | **Codex**       | `.claude-plugin/plugin.json` | -                                      |
 | **Copilot**     | `plugin.json`                | `com.github.copilot/agents/*.agent.md` |
-| **Cursor**      | `plugin.json`                | -                                      |
 | **Devin**       | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    |
 
 ## Limitations
 
-> [!warning]No agents on Codex or Cursor
-> Codex and Cursor have no plugin agent mode, so `code-explorer`, `code-architect`, and
+> [!warning]No agents on Codex
+> Codex has no plugin agent mode, so `code-explorer`, `code-architect`, and
 > `code-reviewer` are unavailable there; only the `feature-dev` skill can drive the workflow.

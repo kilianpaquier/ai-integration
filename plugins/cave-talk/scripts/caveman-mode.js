@@ -24,30 +24,20 @@ const sessionMode = (sessionId, cwd) => {
     return mode === 'off' || mode === 'manual' ? null : mode
 }
 
-// Runtime formats:
-//  - most runtimes: session_id
-//  - Cursor: conversation_id
-const sessionOf = (data) => data.session_id || data.conversation_id
-
-// Runtime formats:
-//  - most runtimes: cwd
-//  - Cursor: workspace_roots[0] (when cwd is absent)
-const cwdOf = (data) => data.cwd || (data.workspace_roots || [])[0]
-
 // Claude Code namespaces plugin skills with the plugin name (/cave-talk:ultracave),
 // while the vendored parser only knows upstream's plugin namespace (/caveman:ultracave).
 const upstreamNamespace = (prompt) => (prompt || '').replace(/^(\s*)\/cave-talk:/i, '$1/caveman:')
 
 const main = (payload) => {
-    const change = parseModeChange(upstreamNamespace(payload.prompt), { getDefaultMode: () => getDefaultMode(cwdOf(payload)) })
+    const change = parseModeChange(upstreamNamespace(payload.prompt), { getDefaultMode: () => getDefaultMode(payload.cwd) })
     if (!change) {
         return
     }
     if (change.action === 'clear') {
-        writeSessionMode(stateDir(), sessionOf(payload), null)
+        writeSessionMode(stateDir(), payload.session_id, null)
     }
     if (change.action === 'set') {
-        writeSessionMode(stateDir(), sessionOf(payload), change.mode)
+        writeSessionMode(stateDir(), payload.session_id, change.mode)
     }
 }
 

@@ -59,9 +59,8 @@ npx skills add kilianpaquier/ai-integration/plugins/code-simplifier -g
 | **Claude Code** | `.claude-plugin/plugin.json` | `agents/code-simplifier.agent.md`                    |
 | **Codex**       | `.claude-plugin/plugin.json` | -                                                    |
 | **Copilot**     | `plugin.json`                | `com.github.copilot/agents/code-simplifier.agent.md` |
-| **Cursor**      | `plugin.json`                | -                                                    |
 | **Devin**       | `.claude-plugin/plugin.json` | `agents/code-simplifier.agent.md`                    |
 
 ## Limitations
 
-On **Codex** and **Cursor**, `code-simplifier` isn't available as an agent, so use the `code-simplifier` skill instead.
+On **Codex**, `code-simplifier` isn't available as an agent, so use the `code-simplifier` skill instead.

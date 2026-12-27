@@ -244,10 +244,8 @@ const main = (payload) => {
     // Runtime formats:
     //  - Claude Code, Codex, Devin: hookSpecificOutput wrapper
     //  - Copilot: flat top-level additionalContext (SessionStart only, UserPromptSubmit cannot provide context back)
-    //  - Cursor: flat snake_case additional_context (SessionStart only, UserPromptSubmit cannot provide context back)
     process.stdout.write(JSON.stringify({
         additionalContext: message,
-        additional_context: message,
         context: message,
         hookSpecificOutput: {
             hookEventName: event,
