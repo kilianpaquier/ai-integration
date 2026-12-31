@@ -19,12 +19,10 @@ const main = () => {
         // Runtime formats:
         //  - Claude Code, Codex: hookSpecificOutput wrapper (additionalContext honored)
         //  - Copilot: flat permissionDecision (no context field)
-        //  - Gemini: flat decision
         case 'PreToolUse':
             process.stdout.write(JSON.stringify({
                 additionalContext: message,
                 context: message,
-                decision: 'allow',
                 message,
                 permissionDecision: 'allow',
                 hookSpecificOutput: {
