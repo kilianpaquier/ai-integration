@@ -6,9 +6,8 @@ description: |
 disable-model-invocation: false
 license: Apache-2.0
 metadata:
-  modified: Frontmatter rewritten for cross-runtime compatibility, removed the retired LS, NotebookRead, KillShell and BashOutput tools, raised the model from sonnet to opus, added Bash so the agent can run the git diff its body requires.
+  modified: Frontmatter rewritten for cross-runtime compatibility, removed the retired LS, NotebookRead, KillShell and BashOutput tools, removed the model since runtimes don't share model names, added Bash so the agent can run the git diff its body requires.
   upstream: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/feature-dev/agents/code-reviewer.md
-model: opus
 name: code-reviewer
 tools: Bash, Glob, Grep, Read, TodoWrite, WebFetch, WebSearch
 user-invocable: true

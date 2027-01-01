@@ -33,7 +33,7 @@ read one symbol with its callers and callees, and measure the impact of a change
 > The `codegraph` binary and Nodejs are needed in `PATH` environment variable to work,
 > see [the installation methods](https://ai.kilianpaquier.dev/tooling/code-indexing).
 >
-> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, use the native plugin and approve its hooks with `/hooks` after each install or update.
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, approve the hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh
@@ -66,7 +66,7 @@ apm install "$(pwd)/ai-integration/plugins/codegraph" -g # install the plugin on
 | --------------- | --------------------------------- | ----------------- | ------------------------------------- |
 | **APM**         | `apm.yml`                         | `apm.yml`         | `.apm/hooks/hooks.json`               |
 | **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | `hooks.json`                          |
-| **Claude Code** | `.claude-plugin/plugin.json`      | `mcp.json`        | `hooks/claude.json`                   |
-| **Codex**       | `plugin.json`                     | `mcp.json`        | `hooks/codex.json`                    |
+| **Claude Code** | `.claude-plugin/plugin.json`      | `mcp.json`        | `claude/hooks.json`                   |
+| **Codex**       | `plugin.json`                     | `mcp.json`        | `com.openai/hooks.json`               |
 | **Copilot**     | `plugin.json`                     | `mcp.json`        | `com.github.copilot/hooks/hooks.json` |
-| **Devin**       | `.devin-plugin/plugin.json`       | `mcp.json`        | `hooks/devin.json`                    |
+| **Devin**       | `.devin-plugin/plugin.json`       | `mcp.json`        | `devin/hooks.json`                    |

@@ -39,7 +39,7 @@ read one symbol with its callers and callees, and measure the impact of a change
 > The `codegraph` binary and Nodejs are needed in `PATH` environment variable to work,
 > see [the installation methods](https://ai.kilianpaquier.dev/tooling/code-indexing).
 >
-> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, use the native plugin and approve its hooks with `/hooks` after each install or update.
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, approve the hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh

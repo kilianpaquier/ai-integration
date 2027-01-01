@@ -3,8 +3,9 @@
 'use strict'
 
 const fs = require('node:fs')
+const path = require('node:path')
 
-const { sessionMode } = require('./caveman-mode.js')
+const { promptOf, sessionMode, sessionOf } = require('./caveman-mode.js')
 const { canonicalMode, rulesetBanner } = require('./vendor/caveman-config')
 
 // generated from updater.sh with remote caveman, megacave and ultracave SKILL.md bodies (Apache-2.0, see vendor/LICENSE)
@@ -226,12 +227,15 @@ const output = (agent, event, context) => {
     switch (agent) {
         case 'antigravity':
             return { injectSteps: [{ systemMessage: { systemMessage: context } }] }
-        // APM installs the same command for every agent, one body covers them all
+        // APM installs the same command for every agent, one body covers them all but Codex, whose copy sits under .codex
         case 'apm':
+            if (__dirname.split(path.sep).includes('.codex')) {
+                return output('codex', event, context)
+            }
             return {
                 additionalContext: context,
                 context,
-                hookSpecificOutput: { hookEventName: event, additionalContext: context }
+                hookSpecificOutput: { hookEventName: event, additionalContext: context },
             }
         case 'claude':
         case 'codex':
@@ -247,7 +251,13 @@ const output = (agent, event, context) => {
 
 const main = (payload) => {
     const [agent, event] = process.argv.slice(2) // comes from hooks calls
-    const mode = sessionMode(payload.session_id, payload.cwd || process.env.DEVIN_PROJECT_DIR)
+
+    // Antigravity sends the same prompt before each model call, 0 being the first one
+    if (payload.invocationNum) {
+        return
+    }
+
+    const mode = sessionMode(sessionOf(payload), payload.cwd || process.env.DEVIN_PROJECT_DIR)
     if (!mode) {
         return
     }
@@ -259,7 +269,7 @@ const main = (payload) => {
         : `${rulesetBanner(mode)}. Session ruleset applies.`
 
     // UserPromptSubmit context costs more tokens than it saves once the prompt itself is shorter than the reminder.
-    if (event === 'UserPromptSubmit' && (payload.prompt || '').length < message.length) {
+    if (event === 'UserPromptSubmit' && promptOf(payload).length < message.length) {
         return
     }
 

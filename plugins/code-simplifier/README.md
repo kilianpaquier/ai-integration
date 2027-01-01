@@ -63,4 +63,4 @@ npx skills add kilianpaquier/ai-integration/plugins/code-simplifier -g
 
 ## Limitations
 
-On **Codex**, `code-simplifier` isn't available as an agent, so use the `code-simplifier` skill instead.
+On **Codex**, install the [**APM package**](#installation) to get the `code-simplifier` agent, since its plugin mode only has the skill.

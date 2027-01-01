@@ -1,5 +1,17 @@
 {
     "cave-talk": {
+        "PreInvocation": [
+            {
+                "type": "command",
+                "command": "node ./scripts/caveman-mode.js antigravity UserPromptSubmit",
+                "timeout": 10
+            },
+            {
+                "type": "command",
+                "command": "node ./scripts/caveman-activate.js antigravity UserPromptSubmit",
+                "timeout": 10
+            }
+        ],
         "SessionStart": [
             {
                 "type": "command",

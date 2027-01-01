@@ -6,9 +6,8 @@ description: |
 disable-model-invocation: false
 license: Apache-2.0
 metadata:
-  modified: Frontmatter rewritten for cross-runtime compatibility, removed the retired LS, NotebookRead, KillShell and BashOutput tools.
+  modified: Frontmatter rewritten for cross-runtime compatibility, removed the retired LS, NotebookRead, KillShell and BashOutput tools, removed the model since runtimes don't share model names.
   upstream: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/feature-dev/agents/code-explorer.md
-model: sonnet
 name: code-explorer
 tools: Glob, Grep, Read, TodoWrite, WebFetch, WebSearch
 user-invocable: true

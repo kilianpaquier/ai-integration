@@ -12,11 +12,11 @@ title: Cave Talk
 
 ## Hooks
 
-| Event              | Script                        | Output                                               |
-| ------------------ | ----------------------------- | ---------------------------------------------------- |
-| `SessionStart`     | `scripts/caveman-activate.js` | the session level body, inlined into the script      |
-| `UserPromptSubmit` | `scripts/caveman-mode.js`     | nothing, it saves the mode change the prompt carries |
-| `UserPromptSubmit` | `scripts/caveman-activate.js` | a hint line naming the mode the session runs at      |
+| Event                                                | Script                        | Output                                               |
+| ---------------------------------------------------- | ----------------------------- | ---------------------------------------------------- |
+| `SessionStart`                                       | `scripts/caveman-activate.js` | the session level body, inlined into the script      |
+| `UserPromptSubmit` (`PreInvocation` for Antigravity) | `scripts/caveman-mode.js`     | nothing, it saves the mode change the prompt carries |
+| `UserPromptSubmit` (`PreInvocation` for Antigravity) | `scripts/caveman-activate.js` | a hint line naming the mode the session runs at      |
 
 **Caveman** supports the following levels: `caveman`, `ultracave`, `megacave`, or `off` to disable.
 Within a session, `/caveman <level>` switches the level and `stop caveman` (or `normal mode`) turns it off.
@@ -44,7 +44,7 @@ The `caveman`, `ultracave` and `megacave` skills need no manual invocation, the 
 > [!warning]
 > Nodejs is needed in `PATH` environment variable to work.
 >
-> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, use the native plugin and approve its hooks with `/hooks` after each install or update.
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, approve the hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh

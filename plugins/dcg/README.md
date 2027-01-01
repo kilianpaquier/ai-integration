@@ -49,8 +49,8 @@ apm install "$(pwd)/ai-integration/plugins/dcg" -g # install the plugin on a mac
 | --------------- | --------------------------------- | ------------------------------------- |
 | **APM**         | `apm.yml`                         | `.apm/hooks/hooks.json`               |
 | **Antigravity** | `.antigravity-plugin/plugin.json` | `hooks.json`                          |
-| **Claude Code** | `.claude-plugin/plugin.json`      | `hooks/claude.json`                   |
-| **Codex**       | `plugin.json`                     | `hooks/codex.json`                    |
+| **Claude Code** | `.claude-plugin/plugin.json`      | `claude/hooks.json`                   |
+| **Codex**       | `plugin.json`                     | `com.openai/hooks.json`               |
 | **Copilot**     | `plugin.json`                     | `com.github.copilot/hooks/hooks.json` |
 
 > [!note]

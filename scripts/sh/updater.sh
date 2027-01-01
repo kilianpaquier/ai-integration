@@ -86,10 +86,13 @@ code_simplifier_dir="$dir/../../plugins/code-simplifier"
 sync_body "$claude_plugins_official_tmp/plugins/code-simplifier/agents/code-simplifier.md" \
   "$code_simplifier_dir/.apm/agents/code-simplifier.agent.md"
 sync_body "$claude_plugins_official_tmp/plugins/code-simplifier/agents/code-simplifier.md" \
+  "$code_simplifier_dir/agents/code-simplifier.agent.md"
+sync_body "$claude_plugins_official_tmp/plugins/code-simplifier/agents/code-simplifier.md" \
   "$code_simplifier_dir/com.github.copilot/agents/code-simplifier.agent.md"
 sync_body "$claude_plugins_official_tmp/plugins/code-simplifier/agents/code-simplifier.md" \
   "$code_simplifier_dir/.apm/skills/code-simplifier/SKILL.md"
 copy_file "$claude_plugins_official_tmp/LICENSE" "$code_simplifier_dir/.apm/agents/LICENSE"
+copy_file "$claude_plugins_official_tmp/LICENSE" "$code_simplifier_dir/agents/LICENSE"
 copy_file "$claude_plugins_official_tmp/LICENSE" "$code_simplifier_dir/com.github.copilot/agents/LICENSE"
 copy_file "$claude_plugins_official_tmp/LICENSE" "$code_simplifier_dir/.apm/skills/code-simplifier/LICENSE"
 
@@ -98,11 +101,13 @@ feature_dev_dir="$dir/../../plugins/feature-dev"
 feature_dev_apm_dir="$feature_dev_dir/.apm"
 for agent in code-architect code-explorer code-reviewer; do
   sync_body "$claude_plugins_official_tmp/plugins/feature-dev/agents/$agent.md" "$feature_dev_apm_dir/agents/$agent.agent.md"
+  sync_body "$claude_plugins_official_tmp/plugins/feature-dev/agents/$agent.md" "$feature_dev_dir/agents/$agent.agent.md"
   sync_body "$claude_plugins_official_tmp/plugins/feature-dev/agents/$agent.md" \
     "$feature_dev_dir/com.github.copilot/agents/$agent.agent.md"
 done
 sync_body "$claude_plugins_official_tmp/plugins/feature-dev/commands/feature-dev.md" "$feature_dev_apm_dir/skills/feature-dev/SKILL.md"
 copy_file "$claude_plugins_official_tmp/LICENSE" "$feature_dev_apm_dir/agents/LICENSE"
+copy_file "$claude_plugins_official_tmp/LICENSE" "$feature_dev_dir/agents/LICENSE"
 copy_file "$claude_plugins_official_tmp/LICENSE" "$feature_dev_apm_dir/skills/feature-dev/LICENSE"
 copy_file "$claude_plugins_official_tmp/LICENSE" "$feature_dev_dir/com.github.copilot/agents/LICENSE"
 

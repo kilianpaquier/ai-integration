@@ -4,6 +4,7 @@
 
 const { execFileSync } = require('node:child_process')
 const fs = require('node:fs')
+const path = require('node:path')
 
 const message = 'Use codegraph-mcp skill for code discovery. MCP unavailable? Fall back to the codegraph-cli skill.'
 
@@ -45,8 +46,11 @@ const output = (agent, event, context) => {
     switch (agent) {
         case 'antigravity':
             return { injectSteps: [{ systemMessage: { systemMessage: context } }] }
-        // APM installs the same command for every agent, one body covers them all
+        // APM installs the same command for every agent, one body covers them all but Codex, whose copy sits under .codex
         case 'apm':
+            if (__dirname.split(path.sep).includes('.codex')) {
+                return output('codex', event, context)
+            }
             return {
                 additionalContext: context,
                 context,
@@ -55,19 +59,20 @@ const output = (agent, event, context) => {
                 hookSpecificOutput: {
                     hookEventName: event,
                     permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                    additionalContext: context
+                    additionalContext: context,
                 },
             }
         case 'claude':
-        case 'codex':
-        case 'devin':
             return {
                 hookSpecificOutput: {
                     hookEventName: event,
                     permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                    additionalContext: context
+                    additionalContext: context,
                 },
             }
+        case 'codex':
+        case 'devin':
+            return { hookSpecificOutput: { hookEventName: event, additionalContext: context } }
         case 'copilot':
             return { additionalContext: context }
         default:

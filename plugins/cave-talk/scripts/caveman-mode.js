@@ -18,6 +18,10 @@ const stateDir = () => process.env.PLUGIN_DATA
     || process.env.COPILOT_PLUGIN_DATA
     || path.join(os.homedir(), '.agents')
 
+// Antigravity names the session and the prompt its own way
+const sessionOf = (payload) => payload.session_id || payload.conversationId
+const promptOf = (payload) => payload.prompt || payload.lastUserInput || ''
+
 const sessionMode = (sessionId, cwd) => {
     const mode = readSessionModeRaw(stateDir(), sessionId) || getDefaultMode(cwd)
     // manual is a startup policy only, caveman starts inactive until explicitly activated
@@ -26,18 +30,23 @@ const sessionMode = (sessionId, cwd) => {
 
 // Claude Code namespaces plugin skills with the plugin name (/cave-talk:ultracave),
 // while the vendored parser only knows upstream's plugin namespace (/caveman:ultracave).
-const upstreamNamespace = (prompt) => (prompt || '').replace(/^(\s*)\/cave-talk:/i, '$1/caveman:')
+const upstreamNamespace = (prompt) => prompt.replace(/^(\s*)\/cave-talk:/i, '$1/caveman:')
 
 const main = (payload) => {
-    const change = parseModeChange(upstreamNamespace(payload.prompt), { getDefaultMode: () => getDefaultMode(payload.cwd || process.env.DEVIN_PROJECT_DIR) })
+    // Antigravity sends the same prompt before each model call, 0 being the first one
+    if (payload.invocationNum) {
+        return
+    }
+
+    const change = parseModeChange(upstreamNamespace(promptOf(payload)), { getDefaultMode: () => getDefaultMode(payload.cwd || process.env.DEVIN_PROJECT_DIR) })
     if (!change) {
         return
     }
     if (change.action === 'clear') {
-        writeSessionMode(stateDir(), payload.session_id, null)
+        writeSessionMode(stateDir(), sessionOf(payload), null)
     }
     if (change.action === 'set') {
-        writeSessionMode(stateDir(), payload.session_id, change.mode)
+        writeSessionMode(stateDir(), sessionOf(payload), change.mode)
     }
 }
 
@@ -48,5 +57,5 @@ if (require.main === module) {
         process.stderr.write(`caveman-mode: ${error.message}`)
     }
 } else {
-    module.exports = { sessionMode } // export for caveman-activate.js
+    module.exports = { promptOf, sessionMode, sessionOf } // export for caveman-activate.js
 }

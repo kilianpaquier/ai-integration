@@ -6,9 +6,8 @@ description: |
 disable-model-invocation: false
 license: Apache-2.0
 metadata:
-  modified: Frontmatter rewritten for cross-runtime compatibility, added a tools allowlist matching the body, which previously inherited every tool.
+  modified: Frontmatter rewritten for cross-runtime compatibility, added a tools allowlist matching the body, which previously inherited every tool, removed the model since runtimes don't share model names.
   upstream: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md
-model: opus
 name: code-simplifier
 tools: Bash, Edit, Glob, Grep, Read
 user-invocable: true

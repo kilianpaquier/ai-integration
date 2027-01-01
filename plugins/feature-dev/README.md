@@ -66,5 +66,4 @@ npx skills add kilianpaquier/ai-integration/plugins/feature-dev -g
 ## Limitations
 
 > [!warning]No agents on Codex
-> Codex has no plugin agent mode, so `code-explorer`, `code-architect`, and
-> `code-reviewer` are unavailable there; only the `feature-dev` skill can drive the workflow.
+> On **Codex**, install the [**APM package**](#installation) to get the `code-explorer`, `code-architect` and `code-reviewer` agents, since its plugin mode only has the skill.
