@@ -113,7 +113,7 @@ copy_file "$claude_plugins_official_tmp/LICENSE" "$feature_dev_dir/com.github.co
 ################################################################
 
 # renovate: datasource=github-tags packageName=JuliusBrussee/caveman depName=caveman
-caveman_version=70f4f34e834893ea9af9f4fc6022266bd56d18b1 # v4.2.0
+caveman_version=35c0b3066f039a5e49f07faec2585270da15e37f # v5.1.0
 
 caveman_tmp="$("$dir/helpers/git-clone.sh" https://github.com/JuliusBrussee/caveman.git "$caveman_version")"
 caveman_dir="$dir/../../plugins/cave-talk"
