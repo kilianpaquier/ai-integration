@@ -7,7 +7,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js PreToolUse"
+                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js claude PreToolUse"
                     }
                 ]
             }
@@ -18,7 +18,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js SessionStart"
+                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js claude SessionStart"
                     }
                 ]
             }
@@ -29,7 +29,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js SubagentStart"
+                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js claude SubagentStart"
                     }
                 ]
             }

@@ -13,7 +13,7 @@ Packages can also be shipped through [plugins](/share/plugin) or [marketplaces](
 
 ## Structure
 
-A [package](https://microsoft.github.io/apm/producer/author-primitives/) is identified by its `apm.yml`,
+A [package](https://microsoft.github.io/apm/producer/write-primitives/) is identified by its `apm.yml`,
 which defines its dependencies (other packages, MCP servers, LSP servers).
 Shipped components are placed under the `.apm` directory.
 

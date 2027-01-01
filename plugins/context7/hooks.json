@@ -1,0 +1,10 @@
+{
+    "context7": {
+        "SessionStart": [
+            {
+                "type": "command",
+                "command": "node ./scripts/context7-hint.js antigravity SessionStart"
+            }
+        ]
+    }
+}

@@ -6,21 +6,21 @@
             {
                 "matcher": "WebFetch|WebSearch",
                 "type": "command",
-                "command": "node ${PLUGIN_ROOT}/scripts/context7-hint.js PostToolUse"
+                "command": "node ${PLUGIN_ROOT}/scripts/context7-hint.js copilot PostToolUse"
             }
         ],
         "SessionStart": [
             {
                 "matcher": "startup|resume|clear|compact",
                 "type": "command",
-                "command": "node ${PLUGIN_ROOT}/scripts/context7-hint.js SessionStart"
+                "command": "node ${PLUGIN_ROOT}/scripts/context7-hint.js copilot SessionStart"
             }
         ],
         "SubagentStart": [
             {
                 "matcher": "*",
                 "type": "command",
-                "command": "node ${PLUGIN_ROOT}/scripts/context7-hint.js SubagentStart"
+                "command": "node ${PLUGIN_ROOT}/scripts/context7-hint.js copilot SubagentStart"
             }
         ]
     }

@@ -29,7 +29,7 @@ const sessionMode = (sessionId, cwd) => {
 const upstreamNamespace = (prompt) => (prompt || '').replace(/^(\s*)\/cave-talk:/i, '$1/caveman:')
 
 const main = (payload) => {
-    const change = parseModeChange(upstreamNamespace(payload.prompt), { getDefaultMode: () => getDefaultMode(payload.cwd) })
+    const change = parseModeChange(upstreamNamespace(payload.prompt), { getDefaultMode: () => getDefaultMode(payload.cwd || process.env.DEVIN_PROJECT_DIR) })
     if (!change) {
         return
     }
@@ -43,9 +43,9 @@ const main = (payload) => {
 
 if (require.main === module) {
     try {
-        main(JSON.parse(fs.readFileSync(0, 'utf8')))
-    } catch {
-        return
+        main(JSON.parse(fs.readFileSync(0, 'utf8').trim() || '{}')) // some events send no input body
+    } catch (error) {
+        process.stderr.write(`caveman-mode: ${error.message}`)
     }
 } else {
     module.exports = { sessionMode } // export for caveman-activate.js

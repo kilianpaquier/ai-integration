@@ -39,6 +39,8 @@ The `caveman`, `ultracave` and `megacave` skills need no manual invocation, the 
 
 > [!warning]
 > Nodejs is needed in `PATH` environment variable to work.
+>
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, use the native plugin and approve its hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh
@@ -67,14 +69,14 @@ apm install "$(pwd)/ai-integration/plugins/cave-talk" -g # install the plugin on
 
 ## Compatibility table
 
-| Agent Runtime   | Manifest                     | Hook configuration                    |
-| --------------- | ---------------------------- | ------------------------------------- |
-| **APM**         | `apm.yml`                    | `.apm/hooks/hooks.json`               |
-| **Antigravity** | `plugin.json`                | -                                     |
-| **Claude Code** | `.claude-plugin/plugin.json` | `hooks/claude.json`                   |
-| **Codex**       | `.claude-plugin/plugin.json` | `hooks/claude.json`                   |
-| **Copilot**     | `plugin.json`                | `com.github.copilot/hooks/hooks.json` |
-| **Devin**       | `.claude-plugin/plugin.json` | -                                     |
+| Agent Runtime   | Manifest                          | Hook configuration                    |
+| --------------- | --------------------------------- | ------------------------------------- |
+| **APM**         | `apm.yml`                         | `.apm/hooks/hooks.json`               |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `hooks.json`                          |
+| **Claude Code** | `.claude-plugin/plugin.json`      | `hooks/claude.json`                   |
+| **Codex**       | `plugin.json`                     | `hooks/codex.json`                    |
+| **Copilot**     | `plugin.json`                     | `com.github.copilot/hooks/hooks.json` |
+| **Devin**       | `.devin-plugin/plugin.json`       | `hooks/devin.json`                    |
 
 > [!note]
 > **APM** merges `.apm/hooks/hooks.json` into the target agent runtime settings (e.g. `~/.claude/settings.json`)
@@ -82,4 +84,5 @@ apm install "$(pwd)/ai-integration/plugins/cave-talk" -g # install the plugin on
 
 ## Limitations
 
-On **Copilot**, the active mode is announced once at session start, not again on each prompt.
+- On **Antigravity** and **Copilot**, the active mode is announced once at session start, not again on each prompt.
+- On **Antigravity**, the plugin doesn't remember the level you switch to, since no hook runs on your prompts.

@@ -23,19 +23,19 @@
     {
       "name": "codegraph",
       "description": "Pre-indexed code knowledge graph, auto syncs on code changes, fewer tokens, fewer tool calls, 100% local.",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "source": "./plugins/codegraph"
     },
     {
       "name": "context7",
       "description": "Up-to-date code documentation for LLMs and AI code editors",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "source": "./plugins/context7"
     },
     {
       "name": "dcg",
       "description": "Block destructive shell and git commands before they run",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "source": "./plugins/dcg"
     },
     {

@@ -221,9 +221,33 @@ const sessionStartMessage = (mode) => {
     return `${rulesetBanner(mode)}\n\n${ruleset}`
 }
 
+// output returns only the fields the agent reads, since some agents (Codex) reject a hook printing unknown ones
+const output = (agent, event, context) => {
+    switch (agent) {
+        case 'antigravity':
+            return { injectSteps: [{ systemMessage: { systemMessage: context } }] }
+        // APM installs the same command for every agent, one body covers them all
+        case 'apm':
+            return {
+                additionalContext: context,
+                context,
+                hookSpecificOutput: { hookEventName: event, additionalContext: context }
+            }
+        case 'claude':
+        case 'codex':
+        case 'devin':
+            return { hookSpecificOutput: { hookEventName: event, additionalContext: context } }
+        // SessionStart only, UserPromptSubmit cannot provide context back
+        case 'copilot':
+            return { additionalContext: context }
+        default:
+            throw new Error(`unknown agent '${agent}'`)
+    }
+}
+
 const main = (payload) => {
-    const event = process.argv[2] // comes from hooks calls
-    const mode = sessionMode(payload.session_id, payload.cwd)
+    const [agent, event] = process.argv.slice(2) // comes from hooks calls
+    const mode = sessionMode(payload.session_id, payload.cwd || process.env.DEVIN_PROJECT_DIR)
     if (!mode) {
         return
     }
@@ -239,26 +263,11 @@ const main = (payload) => {
         return
     }
 
-    // SessionStart, UserPromptSubmit inject context back to the agent (unknown keys are ignored, so one body covers them all).
-    //
-    // Runtime formats:
-    //  - Claude Code, Codex, Devin: hookSpecificOutput wrapper
-    //  - Copilot: flat top-level additionalContext (SessionStart only, UserPromptSubmit cannot provide context back)
-    process.stdout.write(JSON.stringify({
-        additionalContext: message,
-        context: message,
-        hookSpecificOutput: {
-            hookEventName: event,
-            additionalContext: message,
-        },
-    }))
+    process.stdout.write(JSON.stringify(output(agent, event, message)))
 }
 
-let payload = {}
 try {
-    payload = JSON.parse(fs.readFileSync(0, 'utf8'))
-} catch {
-    // no stdin, or a runtime sending none: sync still runs with empty session metadata
+    main(JSON.parse(fs.readFileSync(0, 'utf8').trim() || '{}')) // some events send no input body
+} catch (error) {
+    process.stderr.write(`caveman-activate: ${error.message}`)
 }
-
-main(payload)

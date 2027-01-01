@@ -7,7 +7,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/caveman-activate.js SessionStart",
+                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/caveman-activate.js claude SessionStart",
                         "timeout": 10
                     }
                 ]
@@ -18,12 +18,12 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/caveman-mode.js",
+                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/caveman-mode.js claude UserPromptSubmit",
                         "timeout": 10
                     },
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/caveman-activate.js UserPromptSubmit",
+                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/caveman-activate.js claude UserPromptSubmit",
                         "timeout": 10
                     }
                 ]

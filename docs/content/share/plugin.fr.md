@@ -19,7 +19,7 @@ Son emplacement et son contenu (avec de légères variations) dépendent du (ou 
 
 {{< tab name="Agent Plugins" >}}
 - **Format** : [**Agent Plugins**](https://agent-plugins.org/specification)
-- **Lu par** : **Copilot**, **Cursor**, **Devin**, **Hermes**
+- **Lu par** : **Antigravity**, **Codex** (1.0.0 uniquement), **Copilot**, **Cursor**, **Devin**, **Hermes**
 - **Variables d'environnement** :
   - `PLUGIN_ROOT` (répertoire du plugin)
   - `PLUGIN_DATA` (répertoire de données du plugin)
@@ -34,6 +34,7 @@ repository/
 ├── skills/
 │   └── skill-name/
 │       └── SKILL.md
+├── hooks.json # depuis 1.1.0
 ├── mcp.json
 └── plugin.json
 ```
@@ -41,6 +42,8 @@ repository/
 Le répertoire `com.example.client` est une extension client.
 Il contient des composants dans un format spécifique à l'agent *runtime* (hooks, serveurs MCP, agents, etc.).
 
+- **Antigravity** : `com.google.antigravity/`
+- **Codex** : `com.openai`, dans le champ `extensions` de `plugin.json`
 - **Copilot** : `com.github.copilot/`
 {{< /tab >}}
 
@@ -204,6 +207,15 @@ repository/
 ├── .mcp.json
 ├── AGENTS.md
 └── hooks.json
+```
+
+Le manifeste peut désigner d'autres fichiers de *hooks* dans son champ `hooks`, avec `exclusive` pour ignorer `hooks.json` et `hooks/hooks.json`, lus par défaut :
+
+```json
+{
+    "name": "my-plugin",
+    "hooks": { "paths": ["hooks/devin.json"], "exclusive": true }
+}
 ```
 {{< /tab >}}
 

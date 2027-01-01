@@ -1,0 +1,12 @@
+{
+    "name": "codegraph",
+    "description": "Pre-indexed code knowledge graph, auto syncs on code changes, fewer tokens, fewer tool calls, 100% local.",
+    "version": "0.10.0",
+    "license": "MIT",
+
+    "repository": "https://github.com/colbymchenry/codegraph",
+    "homepage": "https://gitlab.com/kilianpaquier/ai-integration/-/tree/main/plugins/codegraph",
+
+    "hooks": { "paths": ["hooks/devin.json"], "exclusive": true },
+    "mcpServers": "mcp.json"
+}

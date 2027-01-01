@@ -43,6 +43,8 @@ The `caveman`, `ultracave` and `megacave` skills need no manual invocation, the 
 
 > [!warning]
 > Nodejs is needed in `PATH` environment variable to work.
+>
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, use the native plugin and approve its hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh

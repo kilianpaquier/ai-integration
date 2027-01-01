@@ -7,7 +7,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${PLUGIN_ROOT}/scripts/caveman-activate.js SessionStart",
+                        "command": "node ${PLUGIN_ROOT}/scripts/caveman-activate.js apm SessionStart",
                         "timeout": 10
                     }
                 ]
@@ -18,12 +18,12 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${PLUGIN_ROOT}/scripts/caveman-mode.js",
+                        "command": "node ${PLUGIN_ROOT}/scripts/caveman-mode.js apm UserPromptSubmit",
                         "timeout": 10
                     },
                     {
                         "type": "command",
-                        "command": "node ${PLUGIN_ROOT}/scripts/caveman-activate.js UserPromptSubmit",
+                        "command": "node ${PLUGIN_ROOT}/scripts/caveman-activate.js apm UserPromptSubmit",
                         "timeout": 10
                     }
                 ]

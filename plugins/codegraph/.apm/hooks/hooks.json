@@ -7,7 +7,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js PreToolUse"
+                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js apm PreToolUse"
                     }
                 ]
             }
@@ -18,7 +18,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js SessionStart",
+                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js apm SessionStart",
                         "timeout": 10
                     }
                 ]
@@ -30,7 +30,7 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js SubagentStart",
+                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js apm SubagentStart",
                         "timeout": 10
                     }
                 ]

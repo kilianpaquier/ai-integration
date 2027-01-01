@@ -13,12 +13,12 @@ read one symbol with its callers and callees, and measure the impact of a change
 
 ## Hooks
 
-| Event                             | Output                                                           | Agent Runtimes              |
-| --------------------------------- | ---------------------------------------------------------------- | --------------------------- |
-| `PreToolUse`, before grep or glob | a reminder to use the `codegraph-mcp` skill                      | Claude Code, Codex          |
-| `PostToolUse`, after grep or glob | the same, where `PreToolUse` carries no context back             | Copilot                     |
-| `SessionStart`                    | whether the repo is indexed, and to search the graph before grep | Claude Code, Codex, Copilot |
-| `SubagentStart`                   | the same, for every subagent spawned                             | Claude Code, Codex, Copilot |
+| Event                             | Output                                                           | Agent Runtimes                                  |
+| --------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------- |
+| `PreToolUse`, before grep or glob | a reminder to use the `codegraph-mcp` skill                      | Claude Code                                     |
+| `PostToolUse`, after grep or glob | the same, where `PreToolUse` carries no context back             | Copilot, Devin                                  |
+| `SessionStart`                    | whether the repo is indexed, and to search the graph before grep | Antigravity, Claude Code, Codex, Copilot, Devin |
+| `SubagentStart`                   | the same, for every subagent spawned                             | Claude Code, Codex, Copilot                     |
 
 ## Skills
 
@@ -32,6 +32,8 @@ read one symbol with its callers and callees, and measure the impact of a change
 > [!warning]
 > The `codegraph` binary and Nodejs are needed in `PATH` environment variable to work,
 > see [the installation methods](https://ai.kilianpaquier.dev/tooling/code-indexing).
+>
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, use the native plugin and approve its hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh
@@ -60,11 +62,11 @@ apm install "$(pwd)/ai-integration/plugins/codegraph" -g # install the plugin on
 
 ## Compatibility table
 
-| Agent Runtime   | Manifest                     | MCP configuration | Hook configuration                    |
-| --------------- | ---------------------------- | ----------------- | ------------------------------------- |
-| **APM**         | `apm.yml`                    | `apm.yml`         | `.apm/hooks/hooks.json`               |
-| **Antigravity** | `plugin.json`                | `mcp_config.json` | -                                     |
-| **Claude Code** | `.claude-plugin/plugin.json` | `mcp.json`        | `hooks/claude.json`                   |
-| **Codex**       | `.claude-plugin/plugin.json` | `mcp.json`        | `hooks/claude.json`                   |
-| **Copilot**     | `plugin.json`                | `mcp.json`        | `com.github.copilot/hooks/hooks.json` |
-| **Devin**       | `.claude-plugin/plugin.json` | `mcp.json`        | -                                     |
+| Agent Runtime   | Manifest                          | MCP configuration | Hook configuration                    |
+| --------------- | --------------------------------- | ----------------- | ------------------------------------- |
+| **APM**         | `apm.yml`                         | `apm.yml`         | `.apm/hooks/hooks.json`               |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `mcp_config.json` | `hooks.json`                          |
+| **Claude Code** | `.claude-plugin/plugin.json`      | `mcp.json`        | `hooks/claude.json`                   |
+| **Codex**       | `plugin.json`                     | `mcp.json`        | `hooks/codex.json`                    |
+| **Copilot**     | `plugin.json`                     | `mcp.json`        | `com.github.copilot/hooks/hooks.json` |
+| **Devin**       | `.devin-plugin/plugin.json`       | `mcp.json`        | `hooks/devin.json`                    |

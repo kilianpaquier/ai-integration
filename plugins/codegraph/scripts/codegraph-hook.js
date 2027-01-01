@@ -40,66 +40,65 @@ const statusContext = (cwd, event) => {
     return `codegraph indexed ${status.fileCount} files, ${status.nodeCount} symbols.${stale}. ${message}`
 }
 
+// output returns only the fields the agent reads, since some agents (Codex) reject a hook printing unknown ones
+const output = (agent, event, context) => {
+    switch (agent) {
+        case 'antigravity':
+            return { injectSteps: [{ systemMessage: { systemMessage: context } }] }
+        // APM installs the same command for every agent, one body covers them all
+        case 'apm':
+            return {
+                additionalContext: context,
+                context,
+                message: event === 'PreToolUse' ? context : undefined,
+                permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
+                hookSpecificOutput: {
+                    hookEventName: event,
+                    permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
+                    additionalContext: context
+                },
+            }
+        case 'claude':
+        case 'codex':
+        case 'devin':
+            return {
+                hookSpecificOutput: {
+                    hookEventName: event,
+                    permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
+                    additionalContext: context
+                },
+            }
+        case 'copilot':
+            return { additionalContext: context }
+        default:
+            throw new Error(`unknown agent '${agent}'`)
+    }
+}
+
 const main = (payload) => {
-    const event = process.argv[2] // comes from hooks calls
-    const cwd = typeof payload.cwd === 'string' ? payload.cwd : process.cwd()
+    const [agent, event] = process.argv.slice(2) // comes from hooks calls
+    const cwd = typeof payload.cwd === 'string' ? payload.cwd : process.env.DEVIN_PROJECT_DIR || process.cwd()
 
     let context;
     switch (event) {
-        // SessionStart, SubagentStart inject context back to the agent (unknown keys are ignored, so one body covers them all).
-        //
-        // Runtime formats:
-        //  - Claude Code, Codex, Devin: hookSpecificOutput wrapper
-        //  - Copilot: flat top-level additionalContext
         case 'SessionStart':
         case 'SubagentStart':
             context = statusContext(cwd, event)
             if (context === null) {
                 break // no status (codegraph missing or failing), a null additionalContext fails Claude Code's hook validation
             }
-            process.stdout.write(JSON.stringify({
-                additionalContext: context,
-                context,
-                hookSpecificOutput: {
-                    hookEventName: event,
-                    additionalContext: context,
-                },
-            }))
+            process.stdout.write(JSON.stringify(output(agent, event, context)))
             break
-        // PreToolUse always allows, this hook only adds context (unknown keys are ignored, so one body covers them all).
-        //
-        // Runtime formats:
-        //  - Claude Code, Codex: hookSpecificOutput wrapper (additionalContext honored)
-        //  - Copilot: flat permissionDecision (no context field)
+        // PostToolUse covers agents whose PreToolUse carries no context back (Copilot, Devin).
         case 'PreToolUse':
-            process.stdout.write(JSON.stringify({
-                additionalContext: message,
-                context: message,
-                message: message,
-                permissionDecision: 'allow',
-                hookSpecificOutput: {
-                    hookEventName: event,
-                    permissionDecision: 'allow',
-                    additionalContext: message,
-                },
-            }))
-            break
-        // PostToolUse covers runtimes whose PreToolUse carries no context back to the agent (Copilot).
         case 'PostToolUse':
-            process.stdout.write(JSON.stringify({
-                additionalContext: message,
-                context: message,
-                hookSpecificOutput: {
-                    hookEventName: event,
-                    additionalContext: message,
-                },
-            }))
+            process.stdout.write(JSON.stringify(output(agent, event, message)))
             break
     }
 }
 
 try {
-    main(JSON.parse(fs.readFileSync(0, 'utf8')))
-} catch {
-    return
+    main(JSON.parse(fs.readFileSync(0, 'utf8').trim() || '{}')) // some events send no input body
+} catch (error) {
+    process.stderr.write(`codegraph-hook: ${error.message}`)
 }

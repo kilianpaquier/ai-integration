@@ -14,7 +14,7 @@ voir [distribution](#distribution) ci-dessous.
 
 ## Structure
 
-Un [package](https://microsoft.github.io/apm/producer/author-primitives/) est identifié par son `apm.yml`,
+Un [package](https://microsoft.github.io/apm/producer/write-primitives/) est identifié par son `apm.yml`,
 qui définit ses dépendances (autres *packages*, serveurs MCP, serveurs LSP).
 Les composants distribués sont placés sous le répertoire `.apm`.
 

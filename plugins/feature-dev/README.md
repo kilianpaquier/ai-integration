@@ -59,7 +59,7 @@ npx skills add kilianpaquier/ai-integration/plugins/feature-dev -g
 | **APM**         | `apm.yml`                    | `.apm/agents/*.agent.md`               |
 | **Antigravity** | `plugin.json`                | `agents/*.agent.md`                    |
 | **Claude Code** | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    |
-| **Codex**       | `.claude-plugin/plugin.json` | -                                      |
+| **Codex**       | `plugin.json`                | -                                      |
 | **Copilot**     | `plugin.json`                | `com.github.copilot/agents/*.agent.md` |
 | **Devin**       | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    |
 

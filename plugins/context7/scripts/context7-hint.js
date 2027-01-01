@@ -5,51 +5,54 @@
 const VALID_EVENTS = ['PreToolUse', 'PostToolUse', 'SessionStart', 'SubagentStart']
 const message = 'Use context7-mcp skill for library docs. MCP unavailable? Fall back to the context7-cli skill.'
 
-const main = () => {
-    const eventName = process.argv[2] // comes from hooks calls
-
-    if (!VALID_EVENTS.includes(eventName)) {
-        process.stderr.write(`context7-hint: unknown hook event '${eventName}', expected one of ${VALID_EVENTS.join(', ')}`)
-        process.exit(0)
-    }
-
-    switch (eventName) {
-        // PreToolUse always ends with 'allow', this hook only serves as a reminder to agents (unknown keys are ignored, so one body covers them all).
-        //
-        // Runtime formats:
-        //  - Claude Code, Codex: hookSpecificOutput wrapper (additionalContext honored)
-        //  - Copilot: flat permissionDecision (no context field)
-        case 'PreToolUse':
-            process.stdout.write(JSON.stringify({
-                additionalContext: message,
-                context: message,
-                message,
-                permissionDecision: 'allow',
+// output returns only the fields the agent reads, since some agents (Codex) reject a hook printing unknown ones
+const output = (agent, event, context) => {
+    switch (agent) {
+        case 'antigravity':
+            return { injectSteps: [{ systemMessage: { systemMessage: context } }] }
+        // APM installs the same command for every agent, one body covers them all
+        case 'apm':
+            return {
+                additionalContext: context,
+                context,
+                message: event === 'PreToolUse' ? context : undefined,
+                permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
                 hookSpecificOutput: {
-                    hookEventName: eventName,
-                    permissionDecision: 'allow',
-                    additionalContext: message,
+                    hookEventName: event,
+                    permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
+                    additionalContext: context
                 },
-            }))
-            return
-        // SessionStart, SubagentStart, PostToolUse inject context, no decision made.
-        //
-        // Runtime formats:
-        //  - Claude Code, Codex, Devin: hookSpecificOutput wrapper
-        //  - Copilot: flat top-level additionalContext
-        case 'SessionStart':
-        case 'SubagentStart':
-        case 'PostToolUse':
-            process.stdout.write(JSON.stringify({
-                additionalContext: message,
-                context: message,
-                hookSpecificOutput: {
-                    hookEventName: eventName,
-                    additionalContext: message,
-                },
-            }))
-            return
+            }
+        case 'claude':
+        case 'codex':
+        case 'devin':
+            return {
+              hookSpecificOutput: {
+                  hookEventName: event,
+                  permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
+                  additionalContext: context
+              },
+            }
+        case 'copilot':
+            return { additionalContext: context }
+        default:
+            throw new Error(`unknown agent '${agent}'`)
     }
 }
 
-main()
+const main = () => {
+    const [agent, event] = process.argv.slice(2) // comes from hooks calls
+
+    if (!VALID_EVENTS.includes(event)) {
+        process.stderr.write(`context7-hint: unknown hook event '${event}', expected one of ${VALID_EVENTS.join(', ')}`)
+        process.exit(0)
+    }
+
+    process.stdout.write(JSON.stringify(output(agent, event, message)))
+}
+
+try {
+    main()
+} catch (error) {
+    process.stderr.write(`context7-hint: ${error.message}`)
+}

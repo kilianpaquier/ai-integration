@@ -1,0 +1,29 @@
+{
+    "description": "Augment session and subagent starts with codegraph knowledge graph context",
+    "hooks": {
+        "SessionStart": [
+            {
+                "matcher": "startup|resume|clear|compact",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js codex SessionStart",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ],
+        "SubagentStart": [
+            {
+                "matcher": "*",
+                "hooks": [
+                    {
+                        "type": "command",
+                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js codex SubagentStart",
+                        "timeout": 10
+                    }
+                ]
+            }
+        ]
+    }
+}

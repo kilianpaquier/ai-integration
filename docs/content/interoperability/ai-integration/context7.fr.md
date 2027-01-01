@@ -19,12 +19,12 @@ for libraries, frameworks, SDKs and APIs.
 
 ## Hooks
 
-| Event                                      | Output                                                 | Agent Runtimes              |
-| ------------------------------------------ | ------------------------------------------------------ | --------------------------- |
-| `PreToolUse`, before a web search or fetch | a reminder to try Context7 before the raw web tool     | Claude Code, Codex          |
-| `PostToolUse`, after a web search or fetch | the same reminder, for the next lookup in the session  | Copilot                     |
-| `SessionStart`                             | a reminder that Context7 is available for library docs | Claude Code, Codex, Copilot |
-| `SubagentStart`                            | the same, for every subagent spawned                   | Claude Code, Codex, Copilot |
+| Event                                      | Output                                                 | Agent Runtimes                                  |
+| ------------------------------------------ | ------------------------------------------------------ | ----------------------------------------------- |
+| `PreToolUse`, before a web search or fetch | a reminder to try Context7 before the raw web tool     | Claude Code                                     |
+| `PostToolUse`, after a web search or fetch | the same reminder, for the next lookup in the session  | Copilot, Devin (fetch only)                     |
+| `SessionStart`                             | a reminder that Context7 is available for library docs | Antigravity, Claude Code, Codex, Copilot, Devin |
+| `SubagentStart`                            | the same, for every subagent spawned                   | Claude Code, Codex, Copilot                     |
 
 ## Skills
 
@@ -36,7 +36,9 @@ for libraries, frameworks, SDKs and APIs.
 ## Installation
 
 > [!warning]
-> Either (or both) `context7-mcp` (MCP allowed) or `ctx7` (MCP denied) binaries are needed in `PATH` environment variable to work.
+> [**Node.js**](https://nodejs.org) and either (or both) `context7-mcp` (MCP allowed) or `ctx7` (MCP denied) binaries are needed in `PATH` environment variable to work.
+>
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, use the native plugin and approve its hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh

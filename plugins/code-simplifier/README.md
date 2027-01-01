@@ -57,7 +57,7 @@ npx skills add kilianpaquier/ai-integration/plugins/code-simplifier -g
 | **APM**         | `apm.yml`                    | `.apm/agents/code-simplifier.agent.md`               |
 | **Antigravity** | `plugin.json`                | `agents/code-simplifier.agent.md`                    |
 | **Claude Code** | `.claude-plugin/plugin.json` | `agents/code-simplifier.agent.md`                    |
-| **Codex**       | `.claude-plugin/plugin.json` | -                                                    |
+| **Codex**       | `plugin.json`                | -                                                    |
 | **Copilot**     | `plugin.json`                | `com.github.copilot/agents/code-simplifier.agent.md` |
 | **Devin**       | `.claude-plugin/plugin.json` | `agents/code-simplifier.agent.md`                    |
 

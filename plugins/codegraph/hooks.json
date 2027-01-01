@@ -1,0 +1,11 @@
+{
+    "codegraph": {
+        "SessionStart": [
+            {
+                "type": "command",
+                "command": "node ./scripts/codegraph-hook.js antigravity SessionStart",
+                "timeout": 10
+            }
+        ]
+    }
+}
