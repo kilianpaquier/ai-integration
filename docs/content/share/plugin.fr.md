@@ -19,7 +19,7 @@ Son emplacement et son contenu (avec de légères variations) dépendent du (ou 
 
 {{< tab name="Agent Plugins" >}}
 - **Format** : [**Agent Plugins**](https://agent-plugins.org/specification)
-- **Lu par** : **Antigravity**, **Codex** (1.0.0 uniquement), **Copilot**, **Cursor**, **Devin**, **Hermes**
+- **Lu par** : **Antigravity**, **Codex** (1.0.0), **Copilot**, **Devin** (1.0.0), **Hermes Agent** (1.0.0), **Mistral Vibe** (1.0.0)
 - **Variables d'environnement** :
   - `PLUGIN_ROOT` (répertoire du plugin)
   - `PLUGIN_DATA` (répertoire de données du plugin)
@@ -45,11 +45,12 @@ Il contient des composants dans un format spécifique à l'agent *runtime* (hook
 - **Antigravity** : `com.google.antigravity/`
 - **Codex** : `com.openai`, dans le champ `extensions` de `plugin.json`
 - **Copilot** : `com.github.copilot/`
+- **Mistral Vibe** : `ai.mistral.vibe/`
 {{< /tab >}}
 
 {{< tab name="Claude Code" >}}
 - **Format** : [**Claude Code**](https://code.claude.com/docs/en/plugins-reference)
-- **Aussi lu par** : **Codex** (partiellement), **Copilot** (partiellement), **Devin** (partiellement)
+- **Aussi lu par** : **Codex** (partiellement), **Copilot** (partiellement), **Devin** (partiellement), **Mistral Vibe** (partiellement)
 - **Variables d'environnement** :
   - `CLAUDE_PLUGIN_ROOT` (répertoire du plugin)
   - `CLAUDE_PLUGIN_DATA` (répertoire de données du plugin)
@@ -77,31 +78,10 @@ repository/
 ```
 {{< /tab >}}
 
-{{< tab name="Codex" >}}
-- **Format** : [**Codex**](https://developers.openai.com/plugins/build/plugins)
-- **Variables d'environnement** :
-  - `PLUGIN_ROOT` (répertoire racine du plugin)
-  - `PLUGIN_DATA` (répertoire de données du plugin)
-  - `CLAUDE_PLUGIN_ROOT` / `CLAUDE_PLUGIN_DATA` (alias conservés pour compatibilité)
-
-```tree
-repository/
-├── .codex-plugin/
-│   └── plugin.json
-├── hooks/
-│   └── hooks.json
-├── skills/
-│   └── skill-name/
-│       └── SKILL.md
-├── .app.json
-└── .mcp.json
-```
-{{< /tab >}}
-
 {{< tab name="Copilot" >}}
 - **Format** : [**Copilot**](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating)
 - **Variables d'environnement** :
-  - `PLUGIN_ROOT` (répertoire du plugin)
+  - `PLUGIN_ROOT` (répertoire du plugin, aliasé en `COPILOT_PLUGIN_ROOT` et `CLAUDE_PLUGIN_ROOT`)
   - `PLUGIN_DATA` (répertoire de données du plugin, aliasé en `COPILOT_PLUGIN_DATA` et `CLAUDE_PLUGIN_DATA`)
 
 ```tree
@@ -109,8 +89,11 @@ repository/
 ├── com.github.copilot/
 │   ├── agents/
 │   │   └── reviewer.agent.md
+│   ├── commands/
+│   │   └── special.md
 │   ├── hooks/
 │   │   └── hooks.json
+│   ├── rules/
 │   └── lsp.json
 ├── skills/
 │   └── skill-name/
@@ -120,29 +103,11 @@ repository/
 ```
 {{< /tab >}}
 
-{{< tab name="Cursor" >}}
-- **Format** : [**Cursor**](https://cursor.com/docs/plugins)
-- **Variables** :
-  - `CURSOR_PLUGIN_ROOT` (répertoire du plugin, résolu dans `mcp.json`)
-  - `CLAUDE_PLUGIN_ROOT` (alias de `CURSOR_PLUGIN_ROOT`)
-
-```tree
-repository/
-├── .cursor-plugin/
-│   └── plugin.json
-├── hooks/
-│   └── hooks.json
-├── rules/
-│   └── rule-name.mdc
-├── skills/
-│   └── skill-name/
-│       └── SKILL.md
-└── mcp.json
-```
-{{< /tab >}}
-
 {{< tab name="Mistral Vibe" >}}
 - **Format** : [**Mistral Vibe**](https://docs.mistral.ai/vibe/code/cli/plugins)
+- **Variables** (résolues dans `args`, `env` et `cwd` de `mcp.json`, mais pas dans `command`) :
+  - `PLUGIN_ROOT` (répertoire du plugin)
+  - `PLUGIN_DATA` (répertoire de données du plugin)
 
 ```tree
 repository/
@@ -167,7 +132,10 @@ Sans l'extension `ai.mistral.vibe` dans le manifeste, **Mistral Vibe** ne charge
 {{< /tab >}}
 
 {{< tab name="Antigravity" >}}
-- **Format** : [**Antigravity**](https://antigravity.google/docs/plugins?tab=cli)
+- **Format** : [**Antigravity**](https://antigravity.google/docs/build-plugins/)
+- **Variables d'environnement** :
+  - `PLUGIN_ROOT` (répertoire du plugin)
+  - `PLUGIN_DATA` (répertoire de données du plugin)
 
 ```tree
 repository/
@@ -183,7 +151,7 @@ repository/
 └── plugin.json
 ```
 
-Le manifeste est soit `plugin.json`, soit `.antigravity-plugin/plugin.json`.
+Le manifeste est soit `plugin.json`, soit `.antigravity-plugin/plugin.json`, qui l'emporte lorsque les deux existent.
 {{< /tab >}}
 
 {{< tab name="Devin" >}}
@@ -209,18 +177,19 @@ repository/
 └── hooks.json
 ```
 
-Le manifeste peut désigner d'autres fichiers de *hooks* dans son champ `hooks`, avec `exclusive` pour ignorer `hooks.json` et `hooks/hooks.json`, lus par défaut :
+Le manifeste liste `AGENTS.md` dans `rules` pour le charger, et d'autres fichiers de *hooks* dans `hooks`, où `exclusive` ignore ceux par défaut :
 
 ```json
 {
     "name": "my-plugin",
-    "hooks": { "paths": ["hooks/devin.json"], "exclusive": true }
+    "hooks": { "paths": ["hooks/devin.json"], "exclusive": true },
+    "rules": ["AGENTS.md", "rules"]
 }
 ```
 {{< /tab >}}
 
 {{< tab name="Hermes Agent" >}}
-- **Format** : [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins)
+- **Format** : [**Hermes Agent**](https://hermesagent.com/docs/developer-guide/plugins)
 
 ```tree
 repository/
@@ -233,14 +202,21 @@ repository/
 
 ```python
 # __init__.py
-def register(ctx):
-    ctx.register_hook("pre_tool_call", my_pre_tool_call)
-    ctx.register_tool("my_tool", my_tool_handler)
-    ctx.register_skill("my-skill", "skills/my-skill/SKILL.md")
-    ctx.register_command("my-command", my_command_handler)
-    # `register_cli_command`, `register_platform`, `register_memory_provider`
-    # `register_context_engine`, `register_image_gen_provider`
-    # `register_slack_action_handler`, `register_middleware`
+from hermes_sdk import HookContext, Plugin, ToolCall, tool
+
+plugin = Plugin()
+plugin.skill("my-skill", "skills/my-skill/SKILL.md")
+
+@plugin.tool
+def my_tool(ctx: ToolCall, text: str) -> str:
+    """Describe the tool to the agent."""
+    return text
+
+@plugin.on(tool.before_call)
+def my_hook(ctx: HookContext, event): ...
+
+@plugin.command("my-command")
+def my_command(ctx, raw_args): ...
 ```
 {{< /tab >}}
 
@@ -286,6 +262,5 @@ Sans clé `pi` dans le `package.json`, **Pi** découvre les extensions, skills, 
 
 ## Limitations
 
-> [!warning]Format LSP
-> Bien que les LSP puissent être définis dans `.lsp.json`, une meilleure approche consiste à les définir en ligne dans `plugin.json`
-> car [leur format varie selon les agent *runtimes*](/components/lsp).
+- Les LSP sont définis dans `.lsp.json` pour **Claude Code** et `com.github.copilot/lsp.json` pour **Copilot**, car [leurs formats diffèrent](/components/lsp).
+- Les règles en `.md` sont [ignorées par **Copilot CLI**](https://github.com/github/copilot-cli/issues/5440), dont la documentation ne précise pas le format à utiliser.

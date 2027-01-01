@@ -7,7 +7,8 @@ license: Apache-2.0
 metadata:
   modified: Frontmatter rewritten for cross-runtime compatibility, removed the retired LS, NotebookRead, KillShell and BashOutput tools.
   upstream: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/feature-dev/agents/code-explorer.md
-model: Claude Sonnet 5, GPT-5.6 Terra, Claude Sonnet 4.6
+model: claude-sonnet-5.5
+models: [claude-sonnet-5.5, gpt-6.1-terra]
 name: code-explorer
 tools: read, search, todo, web
 user-invocable: true

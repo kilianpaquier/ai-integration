@@ -19,7 +19,7 @@ L'emplacement de l'index d'un marketplace dépend du (ou des) agent *runtime(s)*
 
 {{< tab name="Claude Code" >}}
 - **Format** : [**Claude Code**](https://code.claude.com/docs/en/plugin-marketplaces)
-- **Aussi lu par** : **Codex**, **Copilot** (partiellement)
+- **Aussi lu par** : **Codex**, **Copilot** (partiellement), **Devin** (partiellement)
 
 ```tree
 repository/
@@ -58,19 +58,6 @@ repository/
 ├── .github/
 │   └── plugin/
 │       └── marketplace.json
-└── plugins/
-    └── plugin-name/
-        └── ...
-```
-{{< /tab >}}
-
-{{< tab name="Cursor" >}}
-- **Format** : [**Cursor**](https://cursor.com/docs/reference/plugins#cursor-multi-plugin-repositories)
-
-```tree
-repository/
-├── .cursor-plugin/
-│   └── marketplace.json
 └── plugins/
     └── plugin-name/
         └── ...
@@ -128,15 +115,17 @@ copilot plugin uninstall <plugin-name>
 L'installation des plugins et leur suivi (quels plugins, quels marketplaces) sont gérés sous `~/.copilot/installed-plugins`.
 {{< /tab >}}
 
-{{< tab name="Cursor" >}}
-Aucune commande CLI, l'installation passe par le Dashboard (**Dashboard > Plugins > Add Marketplace**)
-en important un dépôt **GitHub** en direct.
+{{< tab name="Mistral Vibe" >}}
+Aucune commande CLI, copiez le plugin dans l'un des répertoires suivants, puis lancez `/reload-plugins` ou démarrez une nouvelle session :
+- `~/.vibe/plugins/<plugin-name>/` : niveau utilisateur, disponible pour vous-même, sur tous les projets.
+- `.vibe/plugins/<plugin-name>/` : niveau projet, disponible pour chaque collaborateur qui fait confiance au dossier, une fois commité.
 {{< /tab >}}
 
 {{< tab name="Antigravity" >}}
 ```sh
 agy plugin install <url>
 agy plugin install <plugin-name>@antigravity-plugins-official
+agy plugin install <plugin-name>@antigravity-plugins-partners
 agy plugin install /path/to/local/plugin
 agy plugin list
 agy plugin uninstall <plugin-name>
@@ -145,8 +134,8 @@ agy plugin uninstall <plugin-name>
 
 {{< tab name="Devin" >}}
 ```sh
-devin plugins install <owner>/<repo>
-devin plugins install <url>
+devin plugins install --local <owner>/<repo> # depuis GitHub
+devin plugins install --local <url>
 devin plugins install --local /path/to/local/plugin
 devin plugins list
 devin plugins remove <plugin-name>
@@ -158,12 +147,12 @@ devin plugins remove <plugin-name>
 hermes plugins search <term>
 hermes plugins install <plugin-name>
 hermes plugins install <owner>/<repo> --enable
+hermes plugins enable <plugin-name>
 hermes plugins remove <plugin-name>
 ```
 
-L'installation des plugins et leur suivi (quels plugins) sont gérés sous les emplacements suivants :
-- `~/.hermes/plugins/` : niveau utilisateur (par défaut), disponible pour vous-même, sur tous les projets.
-- `.hermes/plugins/` : niveau projet, disponible pour chaque collaborateur de ce dépôt, une fois commité.
+- L'installation des plugins et leur suivi (quels plugins) sont gérés sous `~/.hermes/plugins/`.
+- Un plugin avec des *hooks* ou des outils ne se charge qu'une fois activé, soit avec `--enable`, soit avec `hermes plugins enable`.
 {{< /tab >}}
 
 {{< tab name="OpenCode" >}}

@@ -2,13 +2,6 @@
     "version": 1,
     "description": "Augment session and subagent starts with codegraph knowledge graph context",
     "hooks": {
-        "PostToolUse": [
-            {
-                "matcher": "Grep|Glob",
-                "type": "command",
-                "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js copilot PostToolUse"
-            }
-        ],
         "SessionStart": [
             {
                 "type": "command",

@@ -40,7 +40,7 @@ Skill instructions body (the prompt the agent follows when invoked).
 
 {{< tab name="Claude Code" >}}
 - **Format** : [**Claude Code**](https://code.claude.com/docs/en/skills#frontmatter-reference)
-- **Aussi lu par** : **Copilot** et **Devin** (niveau dépôt uniquement), **Cursor**, **OpenCode**
+- **Aussi lu par** : **Copilot** (niveau dépôt uniquement), **Devin**, **OpenCode**
 
 ```tree
 repository/
@@ -111,6 +111,10 @@ repository/
 │   └── skills/
 │       └── skill-name/
 │           └── SKILL.md
+├── .copilot/
+│   └── skills/
+│       └── skill-name/
+│           └── SKILL.md
 └── .github/
     └── skills/
         └── skill-name/
@@ -140,43 +144,6 @@ Skill instructions body (the prompt the agent follows when invoked).
 ```
 {{< /tab >}}
 
-{{< tab name="Cursor" >}}
-- **Format** : [**Cursor**](https://cursor.com/docs/skills)
-
-```tree
-repository/
-├── .agents/
-│   └── skills/
-│       └── skill-name/
-│           └── SKILL.md
-└── .cursor/
-    └── skills/
-        └── skill-name/
-            └── SKILL.md
-~/.agents/
-└── skills/
-    └── skill-name/
-        └── SKILL.md
-~/.cursor/
-└── skills/
-    └── skill-name/
-        └── SKILL.md
-<plugin>/
-└── skills/
-    └── skill-name/
-        └── SKILL.md
-```
-
-```yaml
----
-name: skill-name
-description: What this skill does and when the agent should use it.
----
-
-Skill instructions body (the prompt the agent follows when invoked).
-```
-{{< /tab >}}
-
 {{< tab name="Mistral Vibe" >}}
 - **Format** : [**Mistral Vibe**](https://docs.mistral.ai/vibe/code/cli/skills#skill-format)
 
@@ -195,6 +162,10 @@ repository/
     └── skill-name/
         └── SKILL.md
 ~/.vibe/
+└── skills/
+    └── skill-name/
+        └── SKILL.md
+<plugin>/
 └── skills/
     └── skill-name/
         └── SKILL.md
@@ -220,6 +191,10 @@ repository/
     └── skills/
         └── skill-name/
             └── SKILL.md
+~/.agents/
+└── skills/
+    └── skill-name/
+        └── SKILL.md
 ~/.gemini/config/
 └── skills/
     └── skill-name/
@@ -241,7 +216,7 @@ Skill instructions body (the prompt the agent follows when invoked).
 {{< /tab >}}
 
 {{< tab name="Devin" >}}
-- **Format** : [**Devin**](https://docs.devin.ai/product-guides/skills)
+- **Format** : [**Devin**](https://docs.devin.ai/cli/extensibility/skills/overview)
 
 ```tree
 repository/
@@ -253,6 +228,14 @@ repository/
     └── skills/
         └── skill-name/
             └── SKILL.md
+~/.agents/
+└── skills/
+    └── skill-name/
+        └── SKILL.md
+~/.config/devin/
+└── skills/
+    └── skill-name/
+        └── SKILL.md
 <plugin>/
 └── skills/
     └── skill-name/
@@ -270,7 +253,7 @@ Skill instructions body (the prompt the agent follows when invoked).
 {{< /tab >}}
 
 {{< tab name="Hermes Agent" >}}
-- **Format** : [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)
+- **Format** : [**Hermes Agent**](https://hermesagent.com/docs/user-guide/features/skills)
 
 ```tree
 repository/
@@ -287,6 +270,10 @@ repository/
     └── category/
         └── skill-name/
             └── SKILL.md
+<plugin>/
+└── skills/
+    └── skill-name/
+        └── SKILL.md
 ```
 
 ```yaml

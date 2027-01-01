@@ -21,7 +21,7 @@ dans les instructions pour charger des fichiers spécifiques (par exemple `@READ
 > Standard neutre de l'[Agentic AI Foundation](https://aaif.io/).
 
 - **Format** : [**AGENTS.md**](https://agents.md/)
-- **Lu par** : **Codex**, **Copilot**, **Claude Code**, **Cursor**, **Mistral Vibe**, **Devin**, **Antigravity**, **OpenCode**, **Pi**, **Hermes Agent**
+- **Lu par** : **Codex**, **Copilot**, **Claude Code**, **Mistral Vibe**, **Devin**, **Antigravity**, **OpenCode**, **Pi**, **Hermes Agent**
 
 ```tree
 repository/
@@ -31,6 +31,7 @@ repository/
 
 {{< tab name="Claude Code" >}}
 - **Format** : [**Claude Code**](https://code.claude.com/docs/en/memory#path-specific-rules)
+- **Aussi lu par** : **Copilot**
 
 ```tree
 repository/
@@ -45,7 +46,7 @@ repository/
 └── CLAUDE.md
 ```
 
-**Claude Code** ne lit `AGENTS.md` qu'en l'absence de `CLAUDE.md`.
+Par défaut, **Claude Code** ne lit `AGENTS.md` que si le projet n'a ni `CLAUDE.md`, ni `.claude/CLAUDE.md`, ni `CLAUDE.local.md`.
 
 ```yaml
 ---
@@ -67,7 +68,8 @@ repository/
 ├── AGENTS.md
 └── AGENTS.override.md
 ~/.codex/
-└── AGENTS.md
+├── AGENTS.md
+└── AGENTS.override.md
 ```
 {{< /tab >}}
 
@@ -99,33 +101,8 @@ Handle Ruby model files matching this pattern with the project's ActiveRecord co
 ```
 {{< /tab >}}
 
-{{< tab name="Cursor" >}}
-- **Format** : [**Cursor**](https://cursor.com/docs/rules)
-
-```tree
-repository/
-├── .cursor/
-│   └── rules/
-│       └── code-style.mdc
-├── src/
-│   └── api/
-│       └── AGENTS.md
-└── AGENTS.md
-```
-
-```yaml
----
-description: Rules for TypeScript API files
-globs: src/api/**/*.ts
-alwaysApply: false
----
-
-List of rules to respect for TypeScript API files
-```
-{{< /tab >}}
-
 {{< tab name="Mistral Vibe" >}}
-- **Format** : [**Mistral Vibe**](https://docs.mistral.ai/vibe/code/cli/agents)
+- **Format** : [**Mistral Vibe**](https://docs.mistral.ai/vibe/code/cli/agents#agents-md-support)
 
 ```tree
 repository/
@@ -144,46 +121,83 @@ repository/
 ```tree
 repository/
 ├── .agents/
-│   └── rules/
-│       └── code-style.md
-├── AGENTS.md
-└── GEMINI.md
-~/.gemini/
-├── config/
+│   ├── rules/
+│   │   └── code-style.md
 │   ├── AGENTS.md
 │   └── GEMINI.md
 ├── AGENTS.md
 └── GEMINI.md
+~/.gemini/
+├── config/
+│   ├── rules/
+│   │   └── code-style.md
+│   ├── AGENTS.md
+│   └── GEMINI.md
+├── AGENTS.md
+└── GEMINI.md
+~/.gemini/config/plugins/<plugin>/
+└── rules/
+    └── code-style.md
+```
+
+```yaml
+---
+trigger: glob # "always_on", "model_decision", "glob" ou "manual"
+globs: "src/api/**/*.ts"
+---
+
+List of rules to respect for TypeScript API files
 ```
 {{< /tab >}}
 
 {{< tab name="Devin" >}}
-- **Format** : [**Devin**](https://docs.devin.ai/onboard-devin/agents-md)
+- **Format** : [**Devin**](https://docs.devin.ai/cli/extensibility/rules)
 
 ```tree
 repository/
+├── .devin/
+│   ├── rules/
+│   │   └── code-style.md
+│   └── global_rules.md
+├── AGENTS.local.md
+├── AGENTS.md
+└── CLAUDE.md
+~/.config/devin/
 └── AGENTS.md
+~/.devin/
+├── rules/
+│   └── code-style.md
+└── global_rules.md
+```
+
+```yaml
+---
+description: Rules for TypeScript API files
+trigger: model_decision # "always_on", "model_decision", "glob", "agent" ou "manual"
+---
+
+List of rules to respect for TypeScript API files
 ```
 {{< /tab >}}
 
 {{< tab name="Hermes Agent" >}}
-- **Format** : [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files)
+- **Format** : [**Hermes Agent**](https://hermesagent.com/docs/user-guide/features/context-files)
 
 ```tree
 repository/
 ├── src/
 │   └── api/
 │       └── AGENTS.md
-├── .cursorrules
 ├── .hermes.md
 ├── AGENTS.md
 ├── AGENTS.override.md
-└── CLAUDE.md
+├── CLAUDE.md
+└── HERMES.md
 ~/.hermes/
 └── SOUL.md
 ```
 
-Priorité : `.hermes.md` > `AGENTS.override.md` > `AGENTS.md` > `CLAUDE.md` > `.cursorrules`.
+Priorité : `.hermes.md` ou `HERMES.md` > `AGENTS.override.md` > `AGENTS.md` > `CLAUDE.md`.
 {{< /tab >}}
 
 {{< tab name="OpenCode" >}}
@@ -211,14 +225,14 @@ repository/
 │   ├── APPEND_SYSTEM.md
 │   └── SYSTEM.md
 ├── AGENTS.md
+├── AGENTS.override.md
 └── CLAUDE.md
 ~/.pi/agent/
 ├── AGENTS.md
+├── AGENTS.override.md
 ├── APPEND_SYSTEM.md
 └── SYSTEM.md
 ```
-
-Le fichier `SYSTEM.md` remplace le *prompt* système par défaut de **Pi**, tandis que `APPEND_SYSTEM.md` le complète.
 {{< /tab >}}
 
 {{< /tabs >}}

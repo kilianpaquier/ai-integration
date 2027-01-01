@@ -22,7 +22,7 @@ cela peut aussi être utilisé pour des charts Helm, des modules Terraform, des 
 
 {{< tab name="BoostGraph" >}}
 > [!warning]
-> Présent documentation Boost mais absent du CLI (en date du 25/09/2026) et de l'UI déployée en local
+> **BoostGraph** est encore en accès anticipé.
 
 - **Upstream** : <https://github.com/jfrog/boost>
 - **Indexation** : via le CLI ou automatiquement via un *hook* en arrière-plan au démarrage de session
@@ -51,7 +51,6 @@ boost graph init # au sein des dépôts à indexer à la demande
 - **Upstream** : <https://github.com/DeusData/codebase-memory-mcp>
 - **Indexation** : via le serveur MCP ou le CLI
 - **Navigation** : via le serveur MCP ou le CLI
-- **Plugin** : [/interoperability/ai-integration/codebase-memory-mcp](/interoperability/ai-integration/codebase-memory-mcp)
 
 Installation du CLI :
 
@@ -64,8 +63,6 @@ mise use -g 'github:DeusData/codebase-memory-mcp@latest'
 Usage :
 
 ```sh
-my-agent plugin install codebase-memory-mcp@one-for-all
-# ou
 codebase-memory-mcp install
 ```
 {{< /tab >}}
@@ -89,7 +86,7 @@ my-agent plugin install codegraph@one-for-all
 # ou
 codegraph install
 # puis
-codegraph init --index # au sein des dépôts à indexer
+codegraph init # au sein des dépôts à indexer
 ```
 {{< /tab >}}
 
@@ -99,7 +96,7 @@ codegraph init --index # au sein des dépôts à indexer
 - **Navigation** : via le serveur MCP, le *skill*, ou le CLI
 
 ```sh
-uv tool install graphifyy
+uv tool install "graphifyy[mcp]"
 graphify install
 ```
 {{< /tab >}}

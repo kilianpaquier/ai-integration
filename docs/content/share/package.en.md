@@ -54,7 +54,7 @@ apm pack
 > Currently, only **Claude Code**, **Codex** and **Copilot** formats are supported for plugin distribution.
 > But this doesn't mean other agent runtimes can't consume plugins, they just need to [support those formats](/share/plugin).
 
-By providing the `target(s)` property within the `apm.yml`, a `plugin.json` file is automatically generated.
+By providing the `targets` property within the `apm.yml`, one `plugin.json` per format is automatically generated (`--force` replaces an existing one).
 
 ```yaml
 name: example
@@ -64,8 +64,10 @@ author: Author Name
 description: Package example
 license: <LICENSE>
 
-targets: [claude, codex, copilot, gemini, kiro, opencode, windsurf]
+targets: [claude, codex, copilot]
 ```
+
+With only skills and MCP servers, `apm pack --format agent-plugin` builds a single plugin in the portable [**Agent Plugins**](/share/plugin) format.
 {{< /tab >}}
 
 {{< tab name="Marketplace" >}}

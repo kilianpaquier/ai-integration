@@ -32,7 +32,7 @@ for libraries, frameworks, SDKs and APIs.
 > [!warning]
 > [**Node.js**](https://nodejs.org) and either (or both) `context7-mcp` (MCP allowed) or `ctx7` (MCP denied) binaries are needed in `PATH` environment variable to work.
 >
-> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, approve the hooks with `/hooks` after each install or update.
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks), approve the hooks with `/hooks` after each install or update.
 
 **Native plugin (recommended)**:
 ```sh

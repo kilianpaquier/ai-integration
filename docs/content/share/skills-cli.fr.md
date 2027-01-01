@@ -8,13 +8,13 @@ Le [**Skills CLI**](https://github.com/vercel-labs/skills) télécharge n'import
 depuis des dépôts Git, à condition qu'il respecte le standard [**Agent Skills**](https://agentskills.io)
 (plus d'informations dans [components](/components/skill)).
 
-Les *skills* peuvent être découverts depuis [différents emplacements](https://github.com/vercel-labs/skills#skill-discovery)
+Les *skills* peuvent être découverts depuis [différents emplacements](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md)
 au sein des dépôts Git, et le CLI est compatible avec les *skills* définis dans les [plugins](/share/plugin).
 
 ## Utilisation
 
 Le Skills CLI n'a besoin que de `npx` pour être utilisé, peut installer des *skills* à l'échelle du dépôt ou de l'utilisateur,
-et supporte [beaucoup d'agent *runtimes*](https://github.com/vercel-labs/skills#supported-agents).
+et supporte [beaucoup d'agent *runtimes*](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
 
 ```sh
 brew install node@24

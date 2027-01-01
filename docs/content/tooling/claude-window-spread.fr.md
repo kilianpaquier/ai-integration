@@ -14,5 +14,5 @@ Ces cronjobs exécutent une simple requête non interactive **Claude Code** pour
 actuellement ouverte, faisant apparaître de nouvelles fenêtres au fil de la journée.
 
 ```sh
-npx skills use Digital-Process-Tools/claude-5h-window-spread | claude
+npx skills use Digital-Process-Tools/claude-5h-window-spread@window-spread | claude
 ```

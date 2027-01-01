@@ -15,7 +15,7 @@ sans avoir à démarrer une nouvelle session avec un agent préconfiguré.
 
 {{< tab name="Claude Code" >}}
 - **Format** : [**Claude Code**](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields)
-- **Aussi lu par** : **Cursor**
+- **Aussi lu par** : **Copilot** (niveau dépôt uniquement)
 
 ```tree
 repository/
@@ -45,7 +45,6 @@ Detailed system prompt for the agent describing its role, expertise and behavior
 
 {{< tab name="Codex" >}}
 - **Format** : [**Codex**](https://learn.chatgpt.com/docs/agent-configuration/subagents?surface=app#app-custom-agent-file-schema)
-- **Aussi lu par** : **Cursor**
 
 ```tree
 repository/
@@ -87,38 +86,13 @@ repository/
 ---
 name: agent-name
 description: What this agent specializes in and when it should be invoked
-model: Claude Opus 5, GPT-5.6 Sol # une liste de modèles, le premier disponible sera utilisé
+model: claude-opus-5.5
+models: [claude-opus-5.5, gpt-6.2-sol] # Copilot CLI uniquement, le premier disponible est utilisé à la place de "model"
 tools: read, search # accepte aussi les valeurs de Claude Code
 # many other frontmatter properties
 ---
 
 Detailed system prompt for the agent describing its role, expertise and behavior.
-```
-{{< /tab >}}
-
-{{< tab name="Cursor" >}}
-- **Format** : [**Cursor**](https://cursor.com/docs/subagents)
-
-```tree
-repository/
-└── .cursor/
-    └── agents/
-        └── reviewer.md
-~/.cursor/
-└── agents/
-    └── reviewer.md
-```
-
-```yaml
----
-name: reviewer
-description: What this agent specializes in and when it should be invoked
-model: inherit # "inherit" ou un ID de modèle précis
-readonly: true # empêche les modifications de fichiers et les commandes shell avec état
-is_background: false
----
-
-Prompt système détaillé décrivant le rôle, l'expertise et le comportement de l'agent.
 ```
 {{< /tab >}}
 
@@ -137,6 +111,10 @@ repository/
 │   └── reviewer.toml
 └── prompts/
     └── reviewer.md
+<plugin>/
+└── ai.mistral.vibe/
+    └── agents/
+        └── reviewer.toml
 ```
 
 ```toml

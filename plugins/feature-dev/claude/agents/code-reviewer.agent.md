@@ -1,5 +1,5 @@
 ---
-allowed-tools: [glob, grep, read]
+allowed-tools: [exec, glob, grep, read]
 description: |
   Reviews code for bugs, logic errors, security vulnerabilities, code quality issues,
   and adherence to project conventions, using confidence-based filtering to report only high-priority issues that truly matter.

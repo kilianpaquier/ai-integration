@@ -7,18 +7,20 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js claude PreToolUse"
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js", "claude", "PreToolUse"]
                     }
                 ]
             }
         ],
         "SessionStart": [
             {
-                "matcher": "startup|resume|clear|compact",
+                "matcher": "startup|resume|clear|compact|fork",
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js claude SessionStart"
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js", "claude", "SessionStart"]
                     }
                 ]
             }
@@ -29,7 +31,8 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js claude SubagentStart"
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/context7-hint.js", "claude", "SubagentStart"]
                     }
                 ]
             }

@@ -19,7 +19,7 @@ Its place and content (with small variations) depend on the target agent runtime
 
 {{< tab name="Agent Plugins" >}}
 - **Format**: [**Agent Plugins**](https://agent-plugins.org/specification)
-- **Read by**: **Antigravity**, **Codex** (1.0.0 only), **Copilot**, **Cursor**, **Devin**, **Hermes**
+- **Read by**: **Antigravity**, **Codex** (1.0.0), **Copilot**, **Devin** (1.0.0), **Hermes Agent** (1.0.0), **Mistral Vibe** (1.0.0)
 - **Environment variables**:
   - `PLUGIN_ROOT` (plugin directory)
   - `PLUGIN_DATA` (plugin data directory)
@@ -45,11 +45,12 @@ It contains components in an agent-runtime-specific format (hooks, MCP servers, 
 - **Antigravity**: `com.google.antigravity/`
 - **Codex**: `com.openai`, in the `extensions` field of `plugin.json`
 - **Copilot**: `com.github.copilot/`
+- **Mistral Vibe**: `ai.mistral.vibe/`
 {{< /tab >}}
 
 {{< tab name="Claude Code" >}}
 - **Format**: [**Claude Code**](https://code.claude.com/docs/en/plugins-reference)
-- **Also read by**: **Codex** (partial), **Copilot** (partial), **Devin** (partial)
+- **Also read by**: **Codex** (partial), **Copilot** (partial), **Devin** (partial), **Mistral Vibe** (partial)
 - **Environment variables**:
   - `CLAUDE_PLUGIN_ROOT` (plugin directory)
   - `CLAUDE_PLUGIN_DATA` (plugin data directory)
@@ -77,31 +78,10 @@ repository/
 ```
 {{< /tab >}}
 
-{{< tab name="Codex" >}}
-- **Format**: [**Codex**](https://developers.openai.com/plugins/build/plugins)
-- **Environment variables**:
-  - `PLUGIN_ROOT` (plugin root directory)
-  - `PLUGIN_DATA` (plugin data directory)
-  - `CLAUDE_PLUGIN_ROOT` / `CLAUDE_PLUGIN_DATA` (aliases kept for compatibility)
-
-```tree
-repository/
-├── .codex-plugin/
-│   └── plugin.json
-├── hooks/
-│   └── hooks.json
-├── skills/
-│   └── skill-name/
-│       └── SKILL.md
-├── .app.json
-└── .mcp.json
-```
-{{< /tab >}}
-
 {{< tab name="Copilot" >}}
 - **Format**: [**Copilot**](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/plugins-creating)
 - **Environment variables**:
-  - `PLUGIN_ROOT` (plugin directory)
+  - `PLUGIN_ROOT` (plugin directory, aliased as `COPILOT_PLUGIN_ROOT` and `CLAUDE_PLUGIN_ROOT`)
   - `PLUGIN_DATA` (plugin data directory, aliased as `COPILOT_PLUGIN_DATA` and `CLAUDE_PLUGIN_DATA`)
 
 ```tree
@@ -109,8 +89,11 @@ repository/
 ├── com.github.copilot/
 │   ├── agents/
 │   │   └── reviewer.agent.md
+│   ├── commands/
+│   │   └── special.md
 │   ├── hooks/
 │   │   └── hooks.json
+│   ├── rules/
 │   └── lsp.json
 ├── skills/
 │   └── skill-name/
@@ -120,29 +103,11 @@ repository/
 ```
 {{< /tab >}}
 
-{{< tab name="Cursor" >}}
-- **Format**: [**Cursor**](https://cursor.com/docs/plugins)
-- **Variables**:
-  - `CURSOR_PLUGIN_ROOT` (plugin directory, expanded in `mcp.json`)
-  - `CLAUDE_PLUGIN_ROOT` (alias of `CURSOR_PLUGIN_ROOT`)
-
-```tree
-repository/
-├── .cursor-plugin/
-│   └── plugin.json
-├── hooks/
-│   └── hooks.json
-├── rules/
-│   └── rule-name.mdc
-├── skills/
-│   └── skill-name/
-│       └── SKILL.md
-└── mcp.json
-```
-{{< /tab >}}
-
 {{< tab name="Mistral Vibe" >}}
 - **Format**: [**Mistral Vibe**](https://docs.mistral.ai/vibe/code/cli/plugins)
+- **Variables** (expanded in the `args`, `env` and `cwd` of `mcp.json`, not in `command`):
+  - `PLUGIN_ROOT` (plugin directory)
+  - `PLUGIN_DATA` (plugin data directory)
 
 ```tree
 repository/
@@ -167,7 +132,10 @@ Without the `ai.mistral.vibe` extension in the manifest, **Mistral Vibe** loads 
 {{< /tab >}}
 
 {{< tab name="Antigravity" >}}
-- **Format**: [**Antigravity**](https://antigravity.google/docs/plugins?tab=cli)
+- **Format**: [**Antigravity**](https://antigravity.google/docs/build-plugins/)
+- **Environment variables**:
+  - `PLUGIN_ROOT` (plugin directory)
+  - `PLUGIN_DATA` (plugin data directory)
 
 ```tree
 repository/
@@ -183,7 +151,7 @@ repository/
 └── plugin.json
 ```
 
-The manifest is either `plugin.json` or `.antigravity-plugin/plugin.json`.
+The manifest is either `plugin.json` or `.antigravity-plugin/plugin.json`, which wins when both exist.
 {{< /tab >}}
 
 {{< tab name="Devin" >}}
@@ -209,18 +177,19 @@ repository/
 └── hooks.json
 ```
 
-The manifest can name other hook files in its `hooks` field, with `exclusive` to skip the default `hooks.json` and `hooks/hooks.json`:
+The manifest lists `AGENTS.md` in `rules` to load it, and other hook files in `hooks`, where `exclusive` skips the default ones:
 
 ```json
 {
     "name": "my-plugin",
-    "hooks": { "paths": ["hooks/devin.json"], "exclusive": true }
+    "hooks": { "paths": ["hooks/devin.json"], "exclusive": true },
+    "rules": ["AGENTS.md", "rules"]
 }
 ```
 {{< /tab >}}
 
 {{< tab name="Hermes Agent" >}}
-- **Format**: [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/developer-guide/plugins)
+- **Format**: [**Hermes Agent**](https://hermesagent.com/docs/developer-guide/plugins)
 
 ```tree
 repository/
@@ -233,14 +202,21 @@ repository/
 
 ```python
 # __init__.py
-def register(ctx):
-    ctx.register_hook("pre_tool_call", my_pre_tool_call)
-    ctx.register_tool("my_tool", my_tool_handler)
-    ctx.register_skill("my-skill", "skills/my-skill/SKILL.md")
-    ctx.register_command("my-command", my_command_handler)
-    # `register_cli_command`, `register_platform`, `register_memory_provider`
-    # `register_context_engine`, `register_image_gen_provider`
-    # `register_slack_action_handler`, `register_middleware`
+from hermes_sdk import HookContext, Plugin, ToolCall, tool
+
+plugin = Plugin()
+plugin.skill("my-skill", "skills/my-skill/SKILL.md")
+
+@plugin.tool
+def my_tool(ctx: ToolCall, text: str) -> str:
+    """Describe the tool to the agent."""
+    return text
+
+@plugin.on(tool.before_call)
+def my_hook(ctx: HookContext, event): ...
+
+@plugin.command("my-command")
+def my_command(ctx, raw_args): ...
 ```
 {{< /tab >}}
 
@@ -286,6 +262,5 @@ Without a `pi` key in `package.json`, **Pi** discovers extensions, skills, promp
 
 ## Limitations
 
-> [!warning]LSP format
-> While LSPs can be defined in `.lsp.json`, a preferable way is to define them inline in `plugin.json`
-> because [its format varies between agent runtimes](/components/lsp).
+- LSPs are defined in `.lsp.json` for **Claude Code** and `com.github.copilot/lsp.json` for **Copilot**, since [their formats differ](/components/lsp).
+- Rules in `.md` files are [ignored by **Copilot CLI**](https://github.com/github/copilot-cli/issues/5440), whose docs don't say which format to use.

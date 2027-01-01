@@ -18,11 +18,12 @@ and find what it needs to implement its task(s).
 {{< tabs >}}
 
 {{< tab name="Claude Code" >}}
+> [!note]
+> This format can only be provided within [plugins](/share/plugin).
+
 - **Format**: [**Claude Code**](https://code.claude.com/docs/en/plugins-reference#lspservers)
 
 ```tree
-repository/
-└── .lsp.json
 ~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/
 └── .lsp.json
 ```
@@ -62,6 +63,24 @@ repository/
       }
     }
 }
+```
+{{< /tab >}}
+
+{{< tab name="Hermes Agent" >}}
+- **Format**: [**Hermes Agent**](https://hermesagent.com/docs/user-guide/features/lsp)
+
+```tree
+~/.hermes/
+└── config.yaml
+```
+
+```yaml
+lsp:
+  enabled: true # disabled by default
+  servers: # only for servers that Hermes Agent doesn't already include
+    my-language:
+      command: ["my-language-server", "--stdio"]
+      extensions: [".mylang"]
 ```
 {{< /tab >}}
 

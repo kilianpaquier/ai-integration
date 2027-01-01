@@ -17,18 +17,18 @@ Installation can be made within repositories (to have dependencies or plugins sc
 or user-scoped. Scope management is done through the `--global` / `-g` flag.
 
 To install components for only specific agent runtimes,
-use the [`target(s)`](https://microsoft.github.io/apm/reference/targets-matrix/) property.
+use the [`targets`](https://microsoft.github.io/apm/reference/targets-matrix/) property.
 
 {{< tabs >}}
 
 {{< tab name="Package" >}}
-Install any package [from anywhere](https://microsoft.github.io/apm/consumer/manage-dependencies/#reference-formats)
+Install any package [from anywhere](https://microsoft.github.io/apm/consumer/install-packages/#reference-formats)
 (Git repository, local directory, remote component, etc.).
 
 ```sh
 curl -fSL https://aka.ms/apm-unix | sh
 apm install <path_to_primitive>
-apm install --mcp <path_to_primitive>
+apm install --mcp <server_name>
 ```
 
 ```yaml
@@ -41,7 +41,7 @@ dependencies:
   mcp: []
   lsp: []
 
-targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]
+targets: [agent-skills, antigravity, claude, codex, copilot, gemini, hermes, kiro, opencode, pi, windsurf]
 ```
 
 {{< /tab >}}
@@ -84,5 +84,5 @@ repository/
 
 > [!warning]Namespacing
 > Slash-like components installed through APM aren't namespaced (e.g. `/plugin:skill-name`),
-> since [APM keeps each skill's declared name](https://github.com/microsoft/apm/issues/739),
+> since [APM keeps each skill's declared name](https://github.com/microsoft/apm/issues/739) by design,
 > and can be subject to naming conflicts.

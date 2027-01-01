@@ -52,14 +52,14 @@ npx skills add kilianpaquier/ai-integration/plugins/code-simplifier -g
 
 ## Compatibility table
 
-| Agent Runtime   | Manifest                     | Agent configuration                                  |
-| --------------- | ---------------------------- | ---------------------------------------------------- |
-| **APM**         | `apm.yml`                    | `.apm/agents/code-simplifier.agent.md`               |
-| **Antigravity** | `plugin.json`                | `agents/code-simplifier.agent.md`                    |
-| **Claude Code** | `.claude-plugin/plugin.json` | `agents/code-simplifier.agent.md`                    |
-| **Codex**       | `plugin.json`                | -                                                    |
-| **Copilot**     | `plugin.json`                | `com.github.copilot/agents/code-simplifier.agent.md` |
-| **Devin**       | `.claude-plugin/plugin.json` | `agents/code-simplifier.agent.md`                    |
+| Agent Runtime   | Manifest                          | Agent configuration                                  |
+| --------------- | --------------------------------- | ---------------------------------------------------- |
+| **APM**         | `apm.yml`                         | `.apm/agents/code-simplifier.agent.md`               |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `agents/code-simplifier.md`                          |
+| **Claude Code** | `.claude-plugin/plugin.json`      | `claude/agents/code-simplifier.agent.md`             |
+| **Codex**       | `plugin.json`                     | -                                                    |
+| **Copilot**     | `plugin.json`                     | `com.github.copilot/agents/code-simplifier.agent.md` |
+| **Devin**       | `.claude-plugin/plugin.json`      | `agents/code-simplifier.md`                          |
 
 ## Limitations
 

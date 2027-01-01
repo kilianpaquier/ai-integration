@@ -12,7 +12,7 @@ Plusieurs outils existent pour contrer cette pollution du contexte.
 
 {{< tab name="JFrog Boost" >}}
 - **Upstream** : <https://github.com/jfrog/boost>
-- **Description** : Un CLI réécrivant les commandes des agents pour compresser les sorties bruyantes (et les réponses JSON des outils MCP) avant qu'elles n'atteignent le contexte.
+- **Description** : Un CLI compressant les réponses JSON des outils MCP avant qu'elles n'atteignent le contexte, mais pas les sorties shell.
 
 ```sh
 mise use -g 'github:jfrog/boost@latest'

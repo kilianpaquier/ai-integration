@@ -1,17 +1,6 @@
 {
-    "description": "Augment searches and session starts with codegraph knowledge graph context",
+    "description": "Augment session starts with codegraph knowledge graph context",
     "hooks": {
-        "PostToolUse": [
-            {
-                "matcher": "grep|glob",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "node ${PLUGIN_ROOT}/scripts/codegraph-hook.js devin PostToolUse"
-                    }
-                ]
-            }
-        ],
         "SessionStart": [
             {
                 "hooks": [

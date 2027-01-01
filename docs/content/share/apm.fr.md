@@ -17,18 +17,18 @@ L'installation peut se faire au sein de dépôts (pour avoir des dépendances ou
 ou à l'échelle utilisateur. La gestion de la portée se fait via le flag `--global` / `-g`.
 
 Pour installer des composants pour des agent *runtimes* spécifiques uniquement,
-utilisez la propriété [`target(s)`](https://microsoft.github.io/apm/reference/targets-matrix/).
+utilisez la propriété [`targets`](https://microsoft.github.io/apm/reference/targets-matrix/).
 
 {{< tabs >}}
 
 {{< tab name="Package" >}}
-Installez n'importe quel *package* [depuis n'importe où](https://microsoft.github.io/apm/consumer/manage-dependencies/#reference-formats)
+Installez n'importe quel *package* [depuis n'importe où](https://microsoft.github.io/apm/consumer/install-packages/#reference-formats)
 (dépôt Git, répertoire local, composant distant, etc.).
 
 ```sh
 curl -fSL https://aka.ms/apm-unix | sh
 apm install <path_to_primitive>
-apm install --mcp <path_to_primitive>
+apm install --mcp <server_name>
 ```
 
 ```yaml
@@ -41,7 +41,7 @@ dependencies:
   mcp: []
   lsp: []
 
-targets: [agent-skills, antigravity, claude, codex, copilot, cursor, gemini, grok-bot, grok-build, hermes, kiro, opencode, pi, windsurf]
+targets: [agent-skills, antigravity, claude, codex, copilot, gemini, hermes, kiro, opencode, pi, windsurf]
 ```
 
 {{< /tab >}}
@@ -85,5 +85,5 @@ repository/
 
 > [!warning]Espace de nommage
 > Les composants de type *slash* installés avec APM n'ont pas de *namespace* (par exemple `/plugin:skill-name`),
-> car [APM conserve le nom déclaré de chaque skill](https://github.com/microsoft/apm/issues/739).
+> car [APM conserve volontairement le nom déclaré de chaque skill](https://github.com/microsoft/apm/issues/739).
 > Ils sont donc susceptibles aux conflits de nommage.

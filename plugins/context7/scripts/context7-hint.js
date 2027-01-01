@@ -21,21 +21,9 @@ const output = (agent, event, context) => {
                 additionalContext: context,
                 context,
                 message: event === 'PreToolUse' ? context : undefined,
-                permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                hookSpecificOutput: {
-                    hookEventName: event,
-                    permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                    additionalContext: context,
-                },
+                hookSpecificOutput: { hookEventName: event, additionalContext: context },
             }
         case 'claude':
-            return {
-                hookSpecificOutput: {
-                    hookEventName: event,
-                    permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                    additionalContext: context,
-                },
-            }
         case 'codex':
         case 'devin':
             return { hookSpecificOutput: { hookEventName: event, additionalContext: context } }

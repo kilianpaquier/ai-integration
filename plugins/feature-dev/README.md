@@ -54,14 +54,14 @@ npx skills add kilianpaquier/ai-integration/plugins/feature-dev -g
 
 ## Compatibility table
 
-| Agent Runtime   | Manifest                     | Agent configuration                    |
-| --------------- | ---------------------------- | -------------------------------------- |
-| **APM**         | `apm.yml`                    | `.apm/agents/*.agent.md`               |
-| **Antigravity** | `plugin.json`                | `agents/*.agent.md`                    |
-| **Claude Code** | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    |
-| **Codex**       | `plugin.json`                | -                                      |
-| **Copilot**     | `plugin.json`                | `com.github.copilot/agents/*.agent.md` |
-| **Devin**       | `.claude-plugin/plugin.json` | `agents/*.agent.md`                    |
+| Agent Runtime   | Manifest                          | Agent configuration                    |
+| --------------- | --------------------------------- | -------------------------------------- |
+| **APM**         | `apm.yml`                         | `.apm/agents/*.agent.md`               |
+| **Antigravity** | `.antigravity-plugin/plugin.json` | `agents/*.md`                          |
+| **Claude Code** | `.claude-plugin/plugin.json`      | `claude/agents/*.agent.md`             |
+| **Codex**       | `plugin.json`                     | -                                      |
+| **Copilot**     | `plugin.json`                     | `com.github.copilot/agents/*.agent.md` |
+| **Devin**       | `.claude-plugin/plugin.json`      | `agents/*.md`                          |
 
 ## Limitations
 

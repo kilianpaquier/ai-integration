@@ -12,9 +12,9 @@ au sein des agent *runtimes*.
 {{< tabs >}}
 
 {{< tab name="Caveman" >}}
-> [!warning]
-> L'activation des hooks est limitée à **Claude Code** par défaut,
-> mais un [plugin mirroir](/interoperability/ai-integration/cave-talk) peut être utilisé pour élargir la compatibilité entre agent *runtimes*.
+> [!note]
+> L'installateur d'origine configure les *hooks* de plusieurs agent *runtimes* (par exemple **Claude Code**, **Codex**, **Copilot CLI**),
+> tandis qu'un [plugin miroir](/interoperability/ai-integration/cave-talk) les apporte de façon standard, via le système de plugins de chaque agent *runtime*.
 
 - **Upstream** : <https://github.com/JuliusBrussee/caveman>
 - **Description** : une suite de *skills* pour des sorties compressées, principalement pour la sortie du chat, la documentation,
@@ -39,29 +39,6 @@ npx skills add kilianpaquier/ai-integration
 ```
 {{< /tab >}}
 
-{{< tab name="Cavekit" >}}
-- **Upstream** : <https://github.com/JuliusBrussee/cavekit>
-- **Description** : une suite de *skills* pour utiliser le framework [**Spec Driven Development**](/accelerate).
-
-```sh
-my-agent plugin marketplace add JuliusBrussee/cavekit
-my-agent plugin install ck@cavekit-marketplace
-```
-
-```sh
-apm marketplace add JuliusBrussee/cavekit
-apm install ck@cavekit-marketplace -g
-```
-
-```sh
-apm install JuliusBrussee/cavekit -g
-```
-
-```sh
-npx skills add JuliusBrussee/cavekit
-```
-{{< /tab >}}
-
 {{< tab name="Caveman Code" >}}
 > [!note]
 > Comme ce n'est pas un composant partageable ou pluggable aux agent *runtimes* grand public,
@@ -77,16 +54,7 @@ npx skills add JuliusBrussee/cavekit
 > Comme l'intégration peut être complexe dans des environnements multi-serveurs MCP, cette documentation n'entrera pas dans les détails à son sujet.
 
 - **Upstream** : <https://github.com/JuliusBrussee/caveman/tree/main/src/mcp-servers/caveman-shrink>
-- **Description** : un serveur proxy MCP pour réduire les entrées et sorties des agents vers et depuis les serveurs MCP.
-{{< /tab >}}
-
-{{< tab name="Cavemem" >}}
-> [!note]
-> Plus d'informations sur ce serveur dans [memory](/tooling/memory).
-
-- **Upstream** : <https://github.com/JuliusBrussee/cavemem>
-- **Description** : un serveur MCP pour stocker les souvenirs de session (compressées selon les contraintes **caveman**)
-et les réutiliser dans les sessions suivantes.
+- **Description** : un serveur proxy MCP pour raccourcir les descriptions des outils, *prompts* et ressources que listent les serveurs MCP.
 {{< /tab >}}
 
 {{< /tabs >}}

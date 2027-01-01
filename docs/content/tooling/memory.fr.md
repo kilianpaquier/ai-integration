@@ -12,33 +12,15 @@ et résumer ces informations lorsque nécessaire.
 
 {{< tabs >}}
 
-{{< tab name="Cavemem" >}}
-> [!warning]Version NodeJS
-> La version de Nodejs doit être inférieure ou égale à 24 (la [dépendance SQLite](https://github.com/WiseLibs/better-sqlite3) n'est pas encore compatible avec la 26).
-
-<br/>
-
-> [!warning]Installation partielle
-> `cavemem install` utilise une clé JSON ancienne et incompatible pour les paramètres du serveur MCP de **Claude Code**.
-
-- **Upstream** : <https://github.com/JuliusBrussee/cavemem>
-- **Description** : des *hooks* pour stocker et un serveur MCP pour récupérer les informations de session dans une base SQLite locale.
-
-```sh
-<npm|pnpm|bun|yarn> install -g node-gyp cavemem
-# use '--ide' to install hooks and MCP server for a specific agent runtime
-cavemem install
-```
-{{< /tab >}}
-
 {{< tab name="Mempalace" >}}
 - **Upstream** : <https://github.com/MemPalace/mempalace>
 - **Description** : des agents pour segmenter les souvenirs, des *hooks* pour stocker, un serveur MCP ou des *skills* pour récupérer
-les informations de session dans une base SQLite locale.
+les informations de session dans une base **ChromaDB** locale.
 
 **CLI** (nécessite `uv` ou `pipx`) :
 ```sh
-mise use -g 'pipx:mempalace'
+mise use -g uv@latest
+mise use -g 'pipx:mempalace@latest'
 ```
 
 ```sh

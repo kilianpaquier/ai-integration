@@ -7,7 +7,8 @@ license: Apache-2.0
 metadata:
   modified: Frontmatter rewritten for cross-runtime compatibility, added a tools allowlist matching the body, which previously inherited every tool.
   upstream: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-simplifier/agents/code-simplifier.md
-model: Claude Opus 5, GPT-5.6 Sol, Claude Opus 4.8
+model: claude-opus-5.5
+models: [claude-opus-5.5, gpt-6.2-sol]
 name: code-simplifier
 tools: edit, execute, read, search
 user-invocable: true

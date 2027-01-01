@@ -9,10 +9,13 @@ const path = require('node:path')
 const message = 'Use codegraph-mcp skill for code discovery. MCP unavailable? Fall back to the codegraph-cli skill.'
 
 const codegraph = (cwd, args) => {
+    // Windows installs codegraph as a .cmd file, which only cmd.exe can start
+    const [file, ...prefix] = process.platform === 'win32' ? [process.env.ComSpec, '/d', '/c', 'codegraph'] : ['codegraph']
     try {
-        return execFileSync('codegraph', args, {
+        return execFileSync(file, [...prefix, ...args], {
             cwd,
             encoding: 'utf8',
+            env: { ...process.env, NoDefaultCurrentDirectoryInExePath: '1' }, // keeps cmd.exe from running a codegraph.cmd found in cwd
             timeout: 4000,
             stdio: ['ignore', 'pipe', 'ignore'],
         }).trim()
@@ -30,15 +33,15 @@ const statusContext = (cwd, event) => {
 
     if (!status.initialized) {
         const action = event === 'SubagentStart'
-            ? 'ask parent agent to run `codegraph init --index`.'
-            : 'run `codegraph init --index` to build one.'
+            ? 'ask parent agent to run `codegraph init`'
+            : 'run `codegraph init` to build one'
         return `No codegraph index, ${action}. ${message}`
     }
 
     const pending = status.pendingChanges || {}
     const changed = (pending.added || 0) + (pending.modified || 0) + (pending.removed || 0)
     const stale = changed > 0 ? ` ${changed} file(s) changed, run 'codegraph sync'.` : ''
-    return `codegraph indexed ${status.fileCount} files, ${status.nodeCount} symbols.${stale}. ${message}`
+    return `codegraph indexed ${status.fileCount} files, ${status.nodeCount} symbols.${stale} ${message}`
 }
 
 // output returns only the fields the agent reads, since some agents (Codex) reject a hook printing unknown ones
@@ -54,22 +57,9 @@ const output = (agent, event, context) => {
             return {
                 additionalContext: context,
                 context,
-                message: event === 'PreToolUse' ? context : undefined,
-                permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                hookSpecificOutput: {
-                    hookEventName: event,
-                    permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                    additionalContext: context,
-                },
+                hookSpecificOutput: { hookEventName: event, additionalContext: context },
             }
         case 'claude':
-            return {
-                hookSpecificOutput: {
-                    hookEventName: event,
-                    permissionDecision: event === 'PreToolUse' ? 'allow' : undefined,
-                    additionalContext: context,
-                },
-            }
         case 'codex':
         case 'devin':
             return { hookSpecificOutput: { hookEventName: event, additionalContext: context } }
@@ -84,22 +74,14 @@ const main = (payload) => {
     const [agent, event] = process.argv.slice(2) // comes from hooks calls
     const cwd = typeof payload.cwd === 'string' ? payload.cwd : process.env.DEVIN_PROJECT_DIR || process.cwd()
 
-    let context;
-    switch (event) {
-        case 'SessionStart':
-        case 'SubagentStart':
-            context = statusContext(cwd, event)
-            if (context === null) {
-                break // no status (codegraph missing or failing), a null additionalContext fails Claude Code's hook validation
-            }
-            process.stdout.write(JSON.stringify(output(agent, event, context)))
-            break
-        // PostToolUse covers agents whose PreToolUse carries no context back (Copilot, Devin).
-        case 'PreToolUse':
-        case 'PostToolUse':
-            process.stdout.write(JSON.stringify(output(agent, event, message)))
-            break
+    const context = statusContext(cwd, event)
+    if (context === null) {
+        if (agent === 'antigravity') {
+            process.stdout.write('{}') // Antigravity expects a JSON object from every hook
+        }
+        return // no status (codegraph missing or failing), a null additionalContext fails Claude Code's hook validation
     }
+    process.stdout.write(JSON.stringify(output(agent, event, context)))
 }
 
 try {

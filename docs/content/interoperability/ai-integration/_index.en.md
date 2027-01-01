@@ -12,7 +12,7 @@ my-agent plugin install <plugin_name>@one-for-all
 ```
 
 ```sh
-apm marketplace add gitlab.com/kilianpaquier/ai-integration
+apm marketplace add kilianpaquier/ai-integration
 apm install <plugin_name>@one-for-all
 ```
 

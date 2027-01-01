@@ -241,7 +241,6 @@ const output = (agent, event, context) => {
         case 'codex':
         case 'devin':
             return { hookSpecificOutput: { hookEventName: event, additionalContext: context } }
-        // SessionStart only, UserPromptSubmit cannot provide context back
         case 'copilot':
             return { additionalContext: context }
         default:
@@ -249,17 +248,15 @@ const output = (agent, event, context) => {
     }
 }
 
-const main = (payload) => {
-    const [agent, event] = process.argv.slice(2) // comes from hooks calls
-
+const modeContext = (payload, event) => {
     // Antigravity sends the same prompt before each model call, 0 being the first one
     if (payload.invocationNum) {
-        return
+        return null
     }
 
     const mode = sessionMode(sessionOf(payload), payload.cwd || process.env.DEVIN_PROJECT_DIR)
     if (!mode) {
-        return
+        return null
     }
 
     // message differs between SessionStart and UserPromptSubmit, the whole skill body is only emitted on SessionStart to avoid context overload,
@@ -270,10 +267,23 @@ const main = (payload) => {
 
     // UserPromptSubmit context costs more tokens than it saves once the prompt itself is shorter than the reminder.
     if (event === 'UserPromptSubmit' && promptOf(payload).length < message.length) {
-        return
+        return null
     }
 
-    process.stdout.write(JSON.stringify(output(agent, event, message)))
+    return message
+}
+
+const main = (payload) => {
+    const [agent, event] = process.argv.slice(2) // comes from hooks calls
+
+    const context = modeContext(payload, event)
+    if (context === null) {
+        if (agent === 'antigravity') {
+            process.stdout.write('{}') // Antigravity expects a JSON object from every hook
+        }
+        return
+    }
+    process.stdout.write(JSON.stringify(output(agent, event, context)))
 }
 
 try {

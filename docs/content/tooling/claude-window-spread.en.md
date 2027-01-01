@@ -14,5 +14,5 @@ Those cronjobs execute a simple non-interactive **Claude Code** request to keep 
 spawning new windows during the day.
 
 ```sh
-npx skills use Digital-Process-Tools/claude-5h-window-spread | claude
+npx skills use Digital-Process-Tools/claude-5h-window-spread@window-spread | claude
 ```

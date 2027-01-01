@@ -11,28 +11,9 @@ and summarize information back when needed.
 
 {{< tabs >}}
 
-{{< tab name="Cavemem" >}}
-> [!warning]Limitations
-> Nodejs version must be below or equal to 24 (the [SQLite dependency](https://github.com/WiseLibs/better-sqlite3) is not compatible with 26 yet).
-
-<br/>
-
-> [!warning]Partial installation
-> `cavemem install` uses an old and incompatible JSON key for **Claude Code** MCP server settings.
-
-- **Upstream**: <https://github.com/JuliusBrussee/cavemem>
-- **What is it**: Hooks to store and an MCP server to retrieve session information in a local SQLite database.
-
-```sh
-<npm|pnpm|bun|yarn> install -g node-gyp cavemem
-# use '--ide' to install hooks and MCP server for a specific agent runtime
-cavemem install
-```
-{{< /tab >}}
-
 {{< tab name="Mempalace" >}}
 - **Upstream**: <https://github.com/MemPalace/mempalace>
-- **What is it**: Agents to segment memories, hooks to store, an MCP server or skills to retrieve session information in a local SQLite database.
+- **What is it**: Agents to segment memories, hooks to store, an MCP server or skills to retrieve session information in a local **ChromaDB** database.
 
 **CLI** (requires `uv` or `pipx`):
 ```sh

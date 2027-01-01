@@ -3,8 +3,9 @@
 
     "name": "cave-talk",
     "description": "Ultra-compressed communication mode. Cuts output tokens while keeping full technical accuracy.",
-    "version": "0.15.0",
+    "version": "0.16.0",
     "license": "MIT AND Apache-2.0",
+    "author": { "name": "Kilian PAQUIER", "url": "https://kilianpaquier.dev" },
 
     "repository": "https://gitlab.com/kilianpaquier/ai-integration",
     "homepage": "https://gitlab.com/kilianpaquier/ai-integration/-/tree/main/plugins/cave-talk",

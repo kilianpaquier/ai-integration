@@ -14,7 +14,7 @@ Block destructive shell and git commands before they run.
 > `dcg` must already be installed and available in `PATH`.
 > This plugin only wires the hook, it does not install or manage the `dcg` binary.
 >
-> On [**Codex**](https://learn.chatgpt.com/docs/hooks) 0.175.0 or later, the plugin blocks nothing until you approve its hook with `/hooks` after each install or update.
+> On [**Codex**](https://learn.chatgpt.com/docs/hooks), the plugin blocks nothing until you approve its hook with `/hooks` after each install or update.
 
 ## Installation
 

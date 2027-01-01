@@ -74,7 +74,7 @@ apm install gopls@claude-code-lsps -g
 {{< tab name="Java" >}}
 - **Upstream** : <https://github.com/eclipse-jdtls/eclipse.jdt.ls>
 
-**Serveur** (nécessite Java 21+) :
+**Serveur** (nécessite Java 25+) :
 ```sh
 brew install jdtls
 ```
@@ -110,7 +110,7 @@ brew install kotlin-lsp
 ```
 
 ```sh
-mise use -g 'github:Kotlin/kotlin-lsp@latest'
+mise use -g kotlin-lsp@latest
 ```
 
 **Claude plugin**:

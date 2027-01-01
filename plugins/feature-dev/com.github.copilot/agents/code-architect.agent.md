@@ -8,7 +8,8 @@ license: Apache-2.0
 metadata:
   modified: Frontmatter rewritten for cross-runtime compatibility, removed the retired LS, NotebookRead, KillShell and BashOutput tools, raised the model from sonnet to opus.
   upstream: https://github.com/anthropics/claude-plugins-official/blob/main/plugins/feature-dev/agents/code-architect.md
-model: Claude Opus 5, GPT-5.6 Sol, Claude Opus 4.8
+model: claude-opus-5.5
+models: [claude-opus-5.5, gpt-6.2-sol]
 name: code-architect
 tools: read, search, todo, web
 user-invocable: true

@@ -37,6 +37,6 @@ user-invocable: true
 # codegraph CLI (code intelligence)
 
 Fallback for querying the codegraph knowledge graph via the `codegraph` CLI when the MCP tools can't be used.
-Requires `codegraph` in `PATH` and the repository already indexed (`codegraph init --index`, or `codegraph sync` if stale).
+Requires `codegraph` in `PATH` and the repository already indexed (`codegraph init`, or `codegraph sync` if stale).
 
 See [references/cli.md](references/cli.md) for the full command reference.

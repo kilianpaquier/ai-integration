@@ -1,24 +1,14 @@
 {
-    "description": "Augment searches and lifecycle boundaries with codegraph knowledge graph context",
+    "description": "Augment lifecycle boundaries with codegraph knowledge graph context",
     "hooks": {
-        "PreToolUse": [
-            {
-                "matcher": "Grep|Glob",
-                "hooks": [
-                    {
-                        "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/codegraph-hook.js claude PreToolUse"
-                    }
-                ]
-            }
-        ],
         "SessionStart": [
             {
-                "matcher": "startup|resume|clear|compact",
+                "matcher": "startup|resume|clear|compact|fork",
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/codegraph-hook.js claude SessionStart",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/codegraph-hook.js", "claude", "SessionStart"],
                         "timeout": 10
                     }
                 ]
@@ -30,7 +20,8 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "node ${CLAUDE_PLUGIN_ROOT}/scripts/codegraph-hook.js claude SubagentStart",
+                        "command": "node",
+                        "args": ["${CLAUDE_PLUGIN_ROOT}/scripts/codegraph-hook.js", "claude", "SubagentStart"],
                         "timeout": 10
                     }
                 ]

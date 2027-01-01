@@ -26,8 +26,10 @@ repository/
 
 ```json
 {
+    "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
     "mcpServers": {
         "context7": {
+            "type": "stdio",
             "command": "npx",
             "args": ["-y", "@upstash/context7-mcp"]
         }
@@ -69,7 +71,7 @@ repository/
 ~/.codex/
 └── config.toml
 ~/.codex/plugins/cache/<marketplace>/<plugin>/<version>/
-└── .mcp.json
+└── mcp.json
 ```
 
 ```toml
@@ -84,6 +86,8 @@ args = ["-y", "@upstash/context7-mcp"]
 
 ```tree
 repository/
+├── .copilot/
+│   └── mcp-config.json # trusted workspaces only
 ├── .github/
 │   └── mcp.json
 └── .mcp.json
@@ -119,6 +123,8 @@ repository/
     └── config.toml
 ~/.vibe/
 └── config.toml
+<plugin>/
+└── mcp.json
 ```
 
 ```toml
@@ -132,29 +138,6 @@ args = ["-y", "@upstash/context7-mcp"]
 name = "my_http_server"
 transport = "http"
 url = "http://localhost:8000"
-```
-{{< /tab >}}
-
-{{< tab name="Cursor" >}}
-- **Format**: [**Cursor**](https://cursor.com/docs/mcp)
-
-```tree
-repository/
-└── .cursor/
-    └── mcp.json
-~/.cursor/
-└── mcp.json
-```
-
-```json
-{
-    "mcpServers": {
-        "context7": {
-            "command": "npx",
-            "args": ["-y", "@upstash/context7-mcp"]
-        }
-    }
-}
 ```
 {{< /tab >}}
 
@@ -210,11 +193,13 @@ repository/
 {{< /tab >}}
 
 {{< tab name="Hermes Agent" >}}
-- **Format**: [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference)
+- **Format**: [**Hermes Agent**](https://hermesagent.com/docs/reference/mcp-config-reference)
 
 ```tree
 ~/.hermes/
 └── config.yaml
+<plugin>/
+└── mcp.json
 ```
 
 ```yaml

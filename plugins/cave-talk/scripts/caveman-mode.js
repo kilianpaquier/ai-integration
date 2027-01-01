@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
 // UserPromptSubmit hook: parses a mode change out of the prompt and saves it.
-// Writes nothing to stdout.
 
 'use strict'
 
@@ -53,6 +52,9 @@ const main = (payload) => {
 if (require.main === module) {
     try {
         main(JSON.parse(fs.readFileSync(0, 'utf8').trim() || '{}')) // some events send no input body
+        if (process.argv[2] === 'antigravity') {
+            process.stdout.write('{}')
+        }
     } catch (error) {
         process.stderr.write(`caveman-mode: ${error.message}`)
     }

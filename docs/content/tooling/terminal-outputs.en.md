@@ -12,7 +12,7 @@ Multiple tools exist to counter this context pollution.
 
 {{< tab name="JFrog Boost" >}}
 - **Upstream**: <https://github.com/jfrog/boost>
-- **Description**: A CLI rewriting agent commands to compress noisy stdout (and MCP JSON tool responses) before they reach context.
+- **Description**: A CLI compressing MCP JSON tool responses before they reach context, though not shell outputs.
 
 ```sh
 mise use -g 'github:jfrog/boost@latest'

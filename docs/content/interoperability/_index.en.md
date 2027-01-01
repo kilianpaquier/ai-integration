@@ -24,7 +24,7 @@ Favor Open Source projects, components, agent runtimes and tools with no LLM pro
 - [**agentgateway**](https://agentgateway.dev): Open source proxy for MCP, Agent-to-Agent, LLM and API traffic, providing drop-in security, observability and governance.
 - [**Goose**](https://goose-docs.ai): Open source, extensible AI agent runtime (CLI, desktop app, API) that works with any LLM provider.
 
-Both projects live under the [**Agentic AI Foundation**](https://aaif.io) (AAIF), a newly founded (December 2025) neutral foundation,
+Both projects live under the [**Agentic AI Foundation**](https://aaif.io) (AAIF), a neutral foundation created in December 2025,
 Linux Foundation-backed, for open agentic AI standards and projects.
 
 What's starting here is very similar to the [**Cloud Native Computing Foundation**](https://www.cncf.io/) (CNCF).

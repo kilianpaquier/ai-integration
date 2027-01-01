@@ -16,7 +16,7 @@ telemetry, code linting, or even automatically saving and restoring session memo
 
 {{< tab name="Claude Code" >}}
 - **Format**: [**Claude Code**](https://code.claude.com/docs/en/hooks#configuration)
-- **Also read by**: **Copilot** (only repository level), **Cursor**
+- **Also read by**: **Copilot** (only repository level), **Devin**
 - **Deep dive**:
   [events](https://code.claude.com/docs/en/hooks#hook-events),
   [matchers](https://code.claude.com/docs/en/hooks#matcher-patterns),
@@ -43,13 +43,18 @@ repository/
                 "hooks": [
                     {
                         "type": "command",
-                        "command": ".claude/hooks/lint-check.sh",
-                        "shell": "bash"
-                    },
+                        "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/lint-check.sh",
+                        "args": []
+                    }
+                ]
+            },
+            {
+                "matcher": "PowerShell",
+                "hooks": [
                     {
                         "type": "command",
-                        "command": ".claude\\hooks\\lint-check.ps1",
-                        "shell": "powershell"
+                        "command": "powershell.exe",
+                        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${CLAUDE_PROJECT_DIR}/.claude/hooks/lint-check.ps1"]
                     }
                 ]
             }
@@ -139,38 +144,6 @@ repository/
 ```
 {{< /tab >}}
 
-{{< tab name="Cursor" >}}
-- **Format**: [**Cursor**](https://cursor.com/docs/hooks)
-- **Deep dive**:
-  [events](https://cursor.com/docs/hooks#reference),
-  [matchers](https://cursor.com/docs/hooks#configuration)
-
-```tree
-repository/
-└── .cursor/
-    └── hooks.json
-~/.cursor/
-└── hooks.json
-<plugin>/
-└── .cursor-plugin/
-    └── plugin.json
-```
-
-```json
-{
-    "version": 1,
-    "hooks": {
-        "preToolUse": [
-            {
-                "command": "./hooks/lint-check.sh",
-                "matcher": "Shell"
-            }
-        ]
-    }
-}
-```
-{{< /tab >}}
-
 {{< tab name="Mistral Vibe" >}}
 - **Format**: [**Mistral Vibe**](https://docs.mistral.ai/vibe/code/cli/hooks)
 
@@ -180,6 +153,9 @@ repository/
     └── hooks.toml
 ~/.vibe/
 └── hooks.toml
+<plugin>/
+└── ai.mistral.vibe/
+    └── hooks.toml
 ```
 
 ```toml
@@ -187,23 +163,23 @@ repository/
 name = "lint-check"
 type = "pre_tool"
 match = "bash"
-command = "node .vibe/hooks/link-check.js"
+command = "node .vibe/hooks/lint-check.js"
 ```
-
-Project hooks load before user hooks, and only in trusted folders.
 {{< /tab >}}
 
 {{< tab name="Antigravity" >}}
-- **Format**: [**Antigravity**](https://antigravity.google/docs/hooks?tab=ide)
+- **Format**: [**Antigravity**](https://antigravity.google/docs/hooks?tab=cli)
 - **Deep dive**:
-  [events](https://antigravity.google/docs/hooks?tab=ide#supported-events),
-  [matchers](https://antigravity.google/docs/hooks?tab=ide#matcher)
+  [events](https://antigravity.google/docs/hooks?tab=cli#lifecycle-events-at-a-glance),
+  [matchers](https://antigravity.google/docs/hooks?tab=cli#tool-matchers)
 
 ```tree
 repository/
 └── .agents/
     └── hooks.json
 ~/.gemini/config/
+└── hooks.json
+~/.gemini/config/plugins/<plugin>/
 └── hooks.json
 ```
 
@@ -262,22 +238,36 @@ repository/
 {{< /tab >}}
 
 {{< tab name="Hermes Agent" >}}
-- **Format**: [**Hermes Agent**](https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks)
+- **Format**: [**Hermes Agent**](https://hermesagent.com/docs/user-guide/features/hooks)
 - **Deep dive**:
-  [events](https://hermes-agent.nousresearch.com/docs/user-guide/features/hooks#available-events)
+  [events](https://hermesagent.com/docs/user-guide/features/hooks#plugin-hooks)
 
 ```tree
+~/.hermes/
+└── config.yaml
 <plugin>/
 ├── __init__.py
 └── plugin.yaml
 ```
 
+```yaml
+# config.yaml
+hooks:
+  pre_tool_call:
+    - matcher: terminal
+      command: ~/.hermes/agent-hooks/lint-check.sh
+      timeout: 10
+```
+
 ```python
-def register(ctx):
-    ctx.register_hook("pre_tool_call", my_pre_tool_call)
-    ctx.register_hook("post_tool_call", my_post_tool_call)
-    ctx.register_hook("on_session_start", my_on_session_start)
-    ctx.register_hook("pre_gateway_dispatch", my_pre_gateway_dispatch)
+# __init__.py
+from hermes_sdk import HookContext, Plugin, tool
+
+plugin = Plugin()
+
+@plugin.on(tool.before_call)
+def lint_check(ctx: HookContext, event):
+    ... # return a `ToolBlock` to stop the call, or `None` to let it run
 ```
 {{< /tab >}}
 

@@ -5,7 +5,7 @@ All commands accept `-p, --path <path>` to target a project other than the curre
 ## Index lifecycle
 
 ```bash
-codegraph init --index   # build the initial index (once per repo)
+codegraph init           # build the initial index (once per repo)
 codegraph sync           # sync changes since last index
 codegraph status -j      # index status and statistics
 ```
